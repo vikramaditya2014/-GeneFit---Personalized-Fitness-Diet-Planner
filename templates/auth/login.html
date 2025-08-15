@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Login - GeneFit{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mb-3">
+                        <i class="fas fa-sign-in-alt fa-3x text-primary"></i>
+                    </div>
+                    <h2 class="fw-bold text-dark">Welcome Back</h2>
+                    <p class="text-muted">Sign in to your GeneFit account</p>
+                </div>
+
+                <form method="POST" class="needs-validation" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-4">
+                        <label for="{{ form.username.id }}" class="form-label fw-semibold">
+                            <i class="fas fa-user me-2 text-primary"></i>Username or Email
+                        </label>
+                        {{ form.username(class="form-control form-control-lg rounded-3", placeholder="Enter your username or email") }}
+                        {% if form.username.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.username.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.password.id }}" class="form-label fw-semibold">
+                            <i class="fas fa-lock me-2 text-primary"></i>Password
+                        </label>
+                        <div class="input-group">
+                            {{ form.password(class="form-control form-control-lg rounded-3", placeholder="Enter your password", id="passwordInput") }}
+                            <button class="btn btn-outline-secondary rounded-3" type="button" id="togglePassword">
+                                <i class="fas fa-eye" id="togglePasswordIcon"></i>
+                            </button>
+                        </div>
+                        {% if form.password.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.password.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label text-muted" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        <a href="#" class="text-decoration-none text-primary">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 mb-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </button>
+
+                    <div class="text-center">
+                        <p class="text-muted mb-0">
+                            Don't have an account? 
+                            <a href="{{ url_for('register') }}" class="text-decoration-none fw-semibold">Sign up here</a>
+                        </p>
+                    </div>
+                </form>
+
+                <!-- Demo Account Info -->
+                <div class="alert alert-info mt-4 rounded-3" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Demo Account:</strong> Create a new account or use the genetic test simulation to explore all features.
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Preview -->
+        <div class="row mt-5 g-3">
+            <div class="col-4">
+                <div class="text-center">
+                    <div class="feature-icon mb-2">
+                        <i class="fas fa-dna fa-2x text-primary"></i>
+                    </div>
+                    <small class="text-muted">Genetic Analysis</small>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="text-center">
+                    <div class="feature-icon mb-2">
+                        <i class="fas fa-utensils fa-2x text-success"></i>
+                    </div>
+                    <small class="text-muted">Meal Planning</small>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="text-center">
+                    <div class="feature-icon mb-2">
+                        <i class="fas fa-dumbbell fa-2x text-warning"></i>
+                    </div>
+                    <small class="text-muted">Fitness Plans</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password toggle functionality
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('passwordInput');
+    const toggleIcon = document.getElementById('togglePasswordIcon');
+
+    togglePassword.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        
+        if (type === 'password') {
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        } else {
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        }
+    });
+
+    // Form validation
+    const form = document.querySelector('.needs-validation');
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    });
+
+    // Add loading state to submit button
+    form.addEventListener('submit', function() {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Signing In...';
+        submitBtn.disabled = true;
+        
+        // Re-enable button after 5 seconds (in case of error)
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 5000);
+    });
+});
+</script>
+{% endblock %}

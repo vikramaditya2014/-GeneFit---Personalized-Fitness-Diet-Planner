@@ -1,0 +1,1016 @@
+/* ========================================
+   EPIC 3D GENFIT - MIND-BLOWING EFFECTS
+   ======================================== */
+
+/* Import futuristic fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* ========================================
+   ROOT VARIABLES & GLOBAL SETUP
+   ======================================== */
+:root {
+    /* Epic Color Palette */
+    --primary-neon: #00ffff;
+    --secondary-neon: #ff00ff;
+    --accent-neon: #ffff00;
+    --success-neon: #00ff00;
+    --danger-neon: #ff0040;
+    --warning-neon: #ff8000;
+    
+    /* Gradients */
+    --epic-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --cyber-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --matrix-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --neon-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --space-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    
+    /* Dark Theme */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #888888;
+    
+    /* Shadows & Effects */
+    --neon-shadow: 0 0 20px var(--primary-neon);
+    --epic-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    
+    /* Animations */
+    --transition-epic: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ========================================
+   GLOBAL RESET & BASE STYLES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========================================
+   EPIC BACKGROUND EFFECTS
+   ======================================== */
+.epic-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+}
+
+.epic-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+    animation: backgroundPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundPulse {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Floating Particles */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--primary-neon);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+    box-shadow: 0 0 10px var(--primary-neon);
+}
+
+.particle:nth-child(odd) {
+    background: var(--secondary-neon);
+    box-shadow: 0 0 10px var(--secondary-neon);
+    animation-duration: 8s;
+}
+
+.particle:nth-child(3n) {
+    background: var(--accent-neon);
+    box-shadow: 0 0 10px var(--accent-neon);
+    animation-duration: 10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    50% { transform: translateY(-100px) rotate(180deg); }
+}
+
+/* ========================================
+   EPIC CONTAINERS & LAYOUTS
+   ======================================== */
+.epic-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.epic-section {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.epic-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 255, 0.05) 50%, transparent 70%);
+    animation: sectionGlow 10s ease-in-out infinite;
+}
+
+@keyframes sectionGlow {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+}
+
+/* ========================================
+   EPIC CARDS & GLASS MORPHISM
+   ======================================== */
+.epic-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-epic);
+    box-shadow: var(--glass-shadow);
+}
+
+.epic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.epic-card:hover::before {
+    transform: translateX(100%);
+}
+
+.epic-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 255, 255, 0.4);
+    border-color: var(--primary-neon);
+}
+
+/* ========================================
+   EPIC BUTTONS
+   ======================================== */
+.epic-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 40px;
+    background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+    border: none;
+    border-radius: 50px;
+    color: var(--bg-primary);
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: var(--transition-epic);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+}
+
+.epic-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+.epic-btn:hover::before {
+    left: 100%;
+}
+
+.epic-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 255, 255, 0.6);
+}
+
+.epic-btn:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* Button Variants */
+.epic-btn-secondary {
+    background: linear-gradient(45deg, var(--secondary-neon), var(--accent-neon));
+    box-shadow: 0 10px 30px rgba(255, 0, 255, 0.4);
+}
+
+.epic-btn-secondary:hover {
+    box-shadow: 0 20px 40px rgba(255, 0, 255, 0.6);
+}
+
+.epic-btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-neon);
+    color: var(--primary-neon);
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.epic-btn-outline:hover {
+    background: var(--primary-neon);
+    color: var(--bg-primary);
+    box-shadow: 0 0 30px var(--primary-neon);
+}
+
+/* ========================================
+   EPIC FORMS
+   ======================================== */
+.epic-form {
+    position: relative;
+}
+
+.epic-input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.epic-input {
+    width: 100%;
+    padding: 20px 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: var(--transition-epic);
+    backdrop-filter: blur(10px);
+}
+
+.epic-input:focus {
+    outline: none;
+    border-color: var(--primary-neon);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.epic-input::placeholder {
+    color: var(--text-muted);
+    transition: var(--transition-epic);
+}
+
+.epic-input:focus::placeholder {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.epic-label {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background: var(--bg-primary);
+    padding: 0 10px;
+    color: var(--primary-neon);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   EPIC ANIMATIONS
+   ======================================== */
+@keyframes epicFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes epicSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes epicZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes epicRotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+@keyframes neonPulse {
+    0%, 100% {
+        text-shadow: 0 0 5px var(--primary-neon), 0 0 10px var(--primary-neon), 0 0 15px var(--primary-neon);
+    }
+    50% {
+        text-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--primary-neon), 0 0 30px var(--primary-neon);
+    }
+}
+
+/* Animation Classes */
+.animate-fade-in {
+    animation: epicFadeIn 1s ease-out;
+}
+
+.animate-slide-in {
+    animation: epicSlideIn 1s ease-out;
+}
+
+.animate-zoom-in {
+    animation: epicZoomIn 1s ease-out;
+}
+
+.animate-rotate-in {
+    animation: epicRotateIn 1s ease-out;
+}
+
+.animate-neon-pulse {
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+/* ========================================
+   EPIC TYPOGRAPHY
+   ======================================== */
+.epic-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon), var(--accent-neon));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.epic-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 300;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.epic-heading {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--primary-neon);
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.epic-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   EPIC NAVIGATION
+   ======================================== */
+.epic-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    transition: var(--transition-epic);
+}
+
+.epic-navbar.scrolled {
+    background: rgba(10, 10, 10, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.epic-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.epic-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--primary-neon);
+    text-decoration: none;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    transition: var(--transition-epic);
+}
+
+.epic-logo:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+}
+
+.epic-nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.epic-nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: var(--transition-epic);
+    position: relative;
+}
+
+.epic-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-neon);
+    transition: width 0.3s ease;
+}
+
+.epic-nav-link:hover {
+    color: var(--primary-neon);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.epic-nav-link:hover::after {
+    width: 100%;
+}
+
+.epic-nav-link.active {
+    color: var(--primary-neon);
+}
+
+.epic-nav-link.active::after {
+    width: 100%;
+}
+
+/* ========================================
+   EPIC LOADING ANIMATIONS
+   ======================================== */
+.epic-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+.dna-loader {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.dna-helix {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: dnaRotate 2s linear infinite;
+}
+
+.dna-base {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-neon);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-neon);
+}
+
+.dna-base:nth-child(1) {
+    top: 10px;
+    left: 10px;
+    animation: dnaFloat1 2s ease-in-out infinite;
+}
+
+.dna-base:nth-child(2) {
+    top: 10px;
+    right: 10px;
+    background: var(--secondary-neon);
+    box-shadow: 0 0 10px var(--secondary-neon);
+    animation: dnaFloat2 2s ease-in-out infinite;
+}
+
+.dna-base:nth-child(3) {
+    bottom: 10px;
+    left: 10px;
+    background: var(--accent-neon);
+    box-shadow: 0 0 10px var(--accent-neon);
+    animation: dnaFloat3 2s ease-in-out infinite;
+}
+
+.dna-base:nth-child(4) {
+    bottom: 10px;
+    right: 10px;
+    background: var(--success-neon);
+    box-shadow: 0 0 10px var(--success-neon);
+    animation: dnaFloat4 2s ease-in-out infinite;
+}
+
+@keyframes dnaRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes dnaFloat1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes dnaFloat2 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(20px); }
+}
+
+@keyframes dnaFloat3 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(20px); }
+}
+
+@keyframes dnaFloat4 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ========================================
+   EPIC ALERTS & NOTIFICATIONS
+   ======================================== */
+.epic-alert {
+    position: relative;
+    padding: 20px 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: epicFadeIn 0.5s ease-out;
+}
+
+.epic-alert-success {
+    background: rgba(0, 255, 0, 0.1);
+    border-color: var(--success-neon);
+    color: var(--success-neon);
+}
+
+.epic-alert-danger {
+    background: rgba(255, 0, 64, 0.1);
+    border-color: var(--danger-neon);
+    color: var(--danger-neon);
+}
+
+.epic-alert-warning {
+    background: rgba(255, 128, 0, 0.1);
+    border-color: var(--warning-neon);
+    color: var(--warning-neon);
+}
+
+.epic-alert-info {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: var(--primary-neon);
+    color: var(--primary-neon);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    .epic-nav-container {
+        padding: 15px 20px;
+    }
+    
+    .epic-nav-menu {
+        gap: 20px;
+    }
+    
+    .epic-card {
+        padding: 30px 20px;
+    }
+    
+    .epic-btn {
+        padding: 12px 30px;
+        font-size: 14px;
+    }
+    
+    .epic-input {
+        padding: 15px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .epic-nav-menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .epic-title {
+        font-size: 2rem;
+    }
+    
+    .epic-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .epic-card {
+        padding: 20px 15px;
+    }
+}
+
+/* ========================================
+   EPIC UTILITIES
+   ======================================== */
+.text-neon {
+    color: var(--primary-neon);
+    text-shadow: 0 0 10px var(--primary-neon);
+}
+
+.text-neon-secondary {
+    color: var(--secondary-neon);
+    text-shadow: 0 0 10px var(--secondary-neon);
+}
+
+.text-neon-accent {
+    color: var(--accent-neon);
+    text-shadow: 0 0 10px var(--accent-neon);
+}
+
+.bg-glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.shadow-neon {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.shadow-neon-secondary {
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+.border-neon {
+    border: 2px solid var(--primary-neon);
+}
+
+.border-neon-secondary {
+    border: 2px solid var(--secondary-neon);
+}
+
+/* ========================================
+   EPIC HOVER EFFECTS
+   ======================================== */
+.hover-lift {
+    transition: var(--transition-epic);
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+}
+
+.hover-glow {
+    transition: var(--transition-epic);
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+.hover-scale {
+    transition: var(--transition-epic);
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-rotate {
+    transition: var(--transition-epic);
+}
+
+.hover-rotate:hover {
+    transform: rotate(5deg);
+}
+
+/* ========================================
+   EPIC MATRIX RAIN EFFECT
+   ======================================== */
+.matrix-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.matrix-column {
+    position: absolute;
+    top: -100%;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--primary-neon);
+    animation: matrixFall linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes matrixFall {
+    0% {
+        top: -100%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   EPIC HOLOGRAM EFFECT
+   ======================================== */
+.hologram {
+    position: relative;
+    background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 255, 0.1) 50%, transparent 70%);
+    background-size: 20px 20px;
+    animation: hologramScan 3s linear infinite;
+}
+
+.hologram::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 255, 0.1) 2px,
+        rgba(0, 255, 255, 0.1) 4px
+    );
+    animation: hologramLines 0.1s linear infinite;
+}
+
+@keyframes hologramScan {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 20px; }
+}
+
+@keyframes hologramLines {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(4px); }
+}
+
+/* ========================================
+   EPIC CYBER GRID
+   ======================================== */
+.cyber-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+/* ========================================
+   EPIC GLITCH EFFECTS
+   ======================================== */
+.glitch {
+    position: relative;
+    animation: glitch 2s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    animation: glitchTop 1s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+    transform: translate(-2px, -2px);
+    color: var(--danger-neon);
+}
+
+.glitch::after {
+    animation: glitchBottom 1.5s infinite;
+    clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+    transform: translate(2px, 2px);
+    color: var(--primary-neon);
+}
+
+@keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+}
+
+@keyframes glitchTop {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-2px, -2px); }
+    20% { transform: translate(2px, 2px); }
+    30% { transform: translate(-2px, 2px); }
+    40% { transform: translate(2px, -2px); }
+}
+
+@keyframes glitchBottom {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(2px, 2px); }
+    20% { transform: translate(-2px, -2px); }
+    30% { transform: translate(2px, -2px); }
+    40% { transform: translate(-2px, 2px); }
+}
+
+/* ========================================
+   EPIC SCAN LINES
+   ======================================== */
+.scan-lines {
+    position: relative;
+    overflow: hidden;
+}
+
+.scan-lines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 255, 0.05) 2px,
+        rgba(0, 255, 255, 0.05) 4px
+    );
+    animation: scanMove 2s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanMove {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+/* ========================================
+   EPIC ENERGY ORBS
+   ======================================== */
+.energy-orb {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary-neon) 0%, transparent 70%);
+    animation: orbFloat 6s ease-in-out infinite, orbGlow 2s ease-in-out infinite alternate;
+    opacity: 0.3;
+}
+
+.energy-orb:nth-child(2) {
+    background: radial-gradient(circle, var(--secondary-neon) 0%, transparent 70%);
+    animation-delay: -2s;
+    animation-duration: 8s;
+}
+
+.energy-orb:nth-child(3) {
+    background: radial-gradient(circle, var(--accent-neon) 0%, transparent 70%);
+    animation-delay: -4s;
+    animation-duration: 10s;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(100px, -50px) scale(1.2); }
+    50% { transform: translate(-50px, -100px) scale(0.8); }
+    75% { transform: translate(-100px, 50px) scale(1.1); }
+}
+
+@keyframes orbGlow {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.5; }
+}

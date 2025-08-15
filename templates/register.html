@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - GeneFit{% endblock %}
+
+{% block content %}
+<section class="beautiful-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 120px 0 80px;">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="beautiful-form-container animate-fade-up" style="max-width: 800px;">
+                    <div class="beautiful-form-header">
+                        <div class="beautiful-form-icon animate-pulse">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h1 class="beautiful-form-title">Join GeneFit</h1>
+                        <p class="beautiful-form-subtitle">Create your account and start your personalized health journey</p>
+                    </div>
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ 'danger' if category == 'error' else category }}" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #991b1b; border-radius: var(--radius-lg); padding: var(--space-4); margin-bottom: var(--space-6);">
+                                    <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'check-circle' }} me-2"></i>
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <!-- Beautiful Registration Form -->
+                    <form method="POST" id="registerForm">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Section 1: Personal Information -->
+                        <div style="margin-bottom: var(--space-10);">
+                            <h3 style="display: flex; align-items: center; margin-bottom: var(--space-6); color: var(--gray-900); font-size: 1.5rem;">
+                                <span style="background: var(--gradient-primary); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: var(--space-4); font-weight: bold;">1</span>
+                                Personal Information
+                            </h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-user me-2"></i>{{ form.first_name.label.text }}
+                                        </label>
+                                        {{ form.first_name(class="beautiful-input", placeholder="Enter your first name") }}
+                                        {% if form.first_name.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.first_name.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-user me-2"></i>{{ form.last_name.label.text }}
+                                        </label>
+                                        {{ form.last_name(class="beautiful-input", placeholder="Enter your last name") }}
+                                        {% if form.last_name.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.last_name.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-at me-2"></i>{{ form.username.label.text }}
+                                        </label>
+                                        {{ form.username(class="beautiful-input", placeholder="Choose a unique username") }}
+                                        {% if form.username.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.username.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-envelope me-2"></i>{{ form.email.label.text }}
+                                        </label>
+                                        {{ form.email(class="beautiful-input", placeholder="Enter your email address") }}
+                                        {% if form.email.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.email.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-lock me-2"></i>{{ form.password.label.text }}
+                                        </label>
+                                        {{ form.password(class="beautiful-input", placeholder="Create a strong password") }}
+                                        {% if form.password.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.password.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-lock me-2"></i>{{ form.confirm_password.label.text }}
+                                        </label>
+                                        {{ form.confirm_password(class="beautiful-input", placeholder="Confirm your password") }}
+                                        {% if form.confirm_password.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.confirm_password.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Health Profile -->
+                        <div style="margin-bottom: var(--space-10);">
+                            <h3 style="display: flex; align-items: center; margin-bottom: var(--space-6); color: var(--gray-900); font-size: 1.5rem;">
+                                <span style="background: var(--success-500); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: var(--space-4); font-weight: bold;">2</span>
+                                Health Profile
+                            </h3>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-birthday-cake me-2"></i>{{ form.age.label.text }}
+                                        </label>
+                                        {{ form.age(class="beautiful-input", placeholder="Your age") }}
+                                        {% if form.age.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.age.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-ruler-vertical me-2"></i>{{ form.height.label.text }}
+                                        </label>
+                                        {{ form.height(class="beautiful-input", placeholder="Height in cm") }}
+                                        {% if form.height.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.height.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-weight me-2"></i>{{ form.weight.label.text }}
+                                        </label>
+                                        {{ form.weight(class="beautiful-input", placeholder="Weight in kg") }}
+                                        {% if form.weight.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.weight.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-venus-mars me-2"></i>{{ form.gender.label.text }}
+                                        </label>
+                                        {{ form.gender(class="beautiful-input") }}
+                                        {% if form.gender.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.gender.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="beautiful-form-group">
+                                        <label class="beautiful-label">
+                                            <i class="fas fa-running me-2"></i>{{ form.activity_level.label.text }}
+                                        </label>
+                                        {{ form.activity_level(class="beautiful-input") }}
+                                        {% if form.activity_level.errors %}
+                                            <div style="color: #dc2626; margin-top: var(--space-2);">
+                                                {% for error in form.activity_level.errors %}
+                                                    <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div style="text-align: center;">
+                            <button type="submit" class="beautiful-btn beautiful-btn-primary" style="width: 100%; max-width: 300px;">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Create My Account
+                            </button>
+                        </div>
+
+                        <!-- Login Link -->
+                        <div style="text-align: center; margin-top: var(--space-8);">
+                            <p style="color: var(--gray-600); margin-bottom: 0;">
+                                Already have an account? 
+                                <a href="{{ url_for('login') }}" style="color: var(--primary-600); text-decoration: none; font-weight: 600;">
+                                    Sign in here
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Form validation and progress tracking
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('registerForm');
+    const inputs = form.querySelectorAll('.beautiful-input');
+    
+    // Add input animations and validation
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.style.borderColor = 'var(--primary-500)';
+            this.style.boxShadow = '0 0 0 4px rgba(59, 130, 246, 0.1)';
+            this.style.transform = 'scale(1.02)';
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.style.borderColor = '';
+                this.style.boxShadow = '';
+                this.style.transform = '';
+            }
+        });
+        
+        input.addEventListener('input', function() {
+            if (this.value.trim()) {
+                this.style.borderColor = 'var(--success-500)';
+                this.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.1)';
+                this.parentElement.classList.add('completed');
+            } else {
+                this.parentElement.classList.remove('completed');
+            }
+        });
+    });
+    
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+        submitBtn.disabled = true;
+        
+        // Re-enable after 10 seconds as fallback
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 10000);
+    });
+    
+    // Add entrance animation
+    const container = document.querySelector('.beautiful-form-container');
+    container.style.opacity = '0';
+    container.style.transform = 'translateY(30px)';
+    container.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    
+    setTimeout(() => {
+        container.style.opacity = '1';
+        container.style.transform = 'translateY(0)';
+    }, 100);
+    
+    // Progress tracking
+    function updateProgress() {
+        const totalFields = inputs.length;
+        const completedFields = form.querySelectorAll('.completed').length;
+        const progress = (completedFields / totalFields) * 100;
+        
+        // You can add a progress bar here if needed
+        console.log(`Form completion: ${Math.round(progress)}%`);
+    }
+    
+    inputs.forEach(input => {
+        input.addEventListener('input', updateProgress);
+    });
+});
+</script>
+{% endblock %}

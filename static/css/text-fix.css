@@ -1,0 +1,437 @@
+/* Modern Text Visibility Fix - Override all text color issues */
+
+/* Force all text elements to have proper contrast */
+* {
+    color: inherit !important;
+}
+
+/* Base body text color for modern design */
+body {
+    color: #1f2937 !important;
+    background-color: #f9fafb !important;
+}
+
+/* Headings - Modern colors */
+h1, h2, h3, h4, h5, h6 {
+    color: #1f2937 !important;
+    font-weight: 600 !important;
+}
+
+/* Paragraph and text elements - Modern colors */
+p, span, div, li, td, th, label, small, .card-text, .list-group-item {
+    color: #374151 !important;
+}
+
+/* Modern design specific text colors */
+.modern-hero h1, .modern-hero h2, .modern-hero h3, .modern-hero h4, .modern-hero h5, .modern-hero h6 {
+    color: #ffffff !important;
+}
+
+.modern-hero p, .modern-hero span, .modern-hero div {
+    color: #ffffff !important;
+    opacity: 0.9;
+}
+
+.modern-stats h1, .modern-stats h2, .modern-stats h3, .modern-stats h4, .modern-stats h5, .modern-stats h6 {
+    color: #ffffff !important;
+}
+
+.modern-stats p, .modern-stats span, .modern-stats div {
+    color: #d1d5db !important;
+}
+
+.modern-footer h1, .modern-footer h2, .modern-footer h3, .modern-footer h4, .modern-footer h5, .modern-footer h6 {
+    color: #ffffff !important;
+}
+
+.modern-footer p, .modern-footer span, .modern-footer div {
+    color: #9ca3af !important;
+}
+
+/* Muted text should be visible but lighter */
+.text-muted, .text-secondary {
+    color: #6c757d !important;
+}
+
+/* Modern Form elements */
+.modern-input, .modern-label, .form-control, .form-select, .form-check-label, .form-label, .form-text {
+    color: #1f2937 !important;
+}
+
+.modern-input::placeholder, .form-control::placeholder {
+    color: #9ca3af !important;
+}
+
+.modern-form {
+    color: #1f2937 !important;
+}
+
+.modern-form * {
+    color: inherit !important;
+}
+
+/* Modern Card elements - Force text visibility */
+.modern-card {
+    color: #1f2937 !important;
+}
+
+.modern-card h1, .modern-card h2, .modern-card h3, .modern-card h4, .modern-card h5, .modern-card h6 {
+    color: #1f2937 !important;
+}
+
+.modern-card p, .modern-card span, .modern-card div {
+    color: #4b5563 !important;
+}
+
+.modern-card-title {
+    color: #1f2937 !important;
+}
+
+.modern-card-text {
+    color: #4b5563 !important;
+}
+
+/* Legacy card support */
+.card {
+    color: #1f2937 !important;
+}
+
+.card-body {
+    color: #1f2937 !important;
+}
+
+.card-body * {
+    color: #1f2937 !important;
+}
+
+.card-header {
+    color: #1f2937 !important;
+}
+
+.card-header * {
+    color: #1f2937 !important;
+}
+
+.card-footer {
+    color: #1f2937 !important;
+}
+
+.card-footer * {
+    color: #1f2937 !important;
+}
+
+.card-title {
+    color: #1f2937 !important;
+}
+
+.card-text {
+    color: #1f2937 !important;
+}
+
+.card-subtitle {
+    color: #6b7280 !important;
+}
+
+/* Override for cards with specific background colors */
+.card:not(.text-white):not(.bg-primary):not(.bg-success):not(.bg-info):not(.bg-danger):not(.bg-dark) {
+    color: #212529 !important;
+}
+
+.card:not(.text-white):not(.bg-primary):not(.bg-success):not(.bg-info):not(.bg-danger):not(.bg-dark) * {
+    color: #212529 !important;
+}
+
+/* White text for dark backgrounds */
+.text-white, .text-white *,
+.bg-primary, .bg-primary *,
+.bg-success, .bg-success *,
+.bg-info, .bg-info *,
+.bg-danger, .bg-danger *,
+.bg-dark, .bg-dark *,
+.bg-gradient-primary, .bg-gradient-primary *,
+.bg-gradient-success, .bg-gradient-success *,
+.bg-gradient-info, .bg-gradient-info *,
+.bg-gradient-danger, .bg-gradient-danger *,
+.navbar-dark, .navbar-dark *,
+.hero-section, .hero-section *,
+.cta-section, .cta-section * {
+    color: #ffffff !important;
+}
+
+/* Warning background should have dark text for better contrast */
+.bg-warning, .bg-warning *,
+.bg-gradient-warning, .bg-gradient-warning * {
+    color: #212529 !important;
+}
+
+/* Light backgrounds should have dark text */
+.bg-light, .bg-light *,
+.alert-light, .alert-light * {
+    color: #212529 !important;
+}
+
+/* Alert text visibility */
+.alert {
+    color: inherit !important;
+}
+
+.alert * {
+    color: inherit !important;
+}
+
+/* Modern Navigation text */
+.modern-navbar {
+    color: #1f2937 !important;
+}
+
+.modern-nav-link {
+    color: #4b5563 !important;
+}
+
+.modern-nav-link:hover {
+    color: #6366f1 !important;
+}
+
+.modern-navbar-brand {
+    color: #6366f1 !important;
+}
+
+/* Legacy navigation support */
+.navbar-nav .nav-link {
+    color: #4b5563 !important;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #6366f1 !important;
+}
+
+.navbar-brand {
+    color: #6366f1 !important;
+}
+
+/* Modern Button text */
+.modern-btn {
+    color: inherit !important;
+}
+
+.modern-btn-primary {
+    color: #ffffff !important;
+}
+
+.modern-btn-secondary {
+    color: #6366f1 !important;
+}
+
+.modern-btn-accent {
+    color: #ffffff !important;
+}
+
+/* Legacy button support */
+.btn {
+    color: inherit !important;
+}
+
+/* Links */
+a:not(.btn):not(.nav-link):not(.navbar-brand) {
+    color: #0d6efd !important;
+    text-decoration: none !important;
+}
+
+a:not(.btn):not(.nav-link):not(.navbar-brand):hover {
+    color: #0a58ca !important;
+    text-decoration: underline !important;
+}
+
+/* Table text */
+.table td, .table th {
+    color: #212529 !important;
+}
+
+/* Badge text */
+.badge {
+    color: inherit !important;
+}
+
+/* Dropdown text */
+.dropdown-menu {
+    color: #212529 !important;
+}
+
+.dropdown-item {
+    color: #212529 !important;
+}
+
+/* Modal text */
+.modal-content {
+    color: #212529 !important;
+}
+
+.modal-content * {
+    color: #212529 !important;
+}
+
+/* Tooltip and popover text */
+.tooltip-inner {
+    color: #ffffff !important;
+}
+
+.popover-body {
+    color: #212529 !important;
+}
+
+/* Breadcrumb text */
+.breadcrumb-item {
+    color: #6c757d !important;
+}
+
+.breadcrumb-item.active {
+    color: #212529 !important;
+}
+
+/* Progress bar text */
+.progress-bar {
+    color: #ffffff !important;
+}
+
+/* Pagination text */
+.page-link {
+    color: #0d6efd !important;
+}
+
+.page-item.active .page-link {
+    color: #ffffff !important;
+}
+
+/* Tab text */
+.nav-tabs .nav-link {
+    color: #495057 !important;
+}
+
+.nav-tabs .nav-link.active {
+    color: #495057 !important;
+}
+
+/* Accordion text */
+.accordion-button {
+    color: #212529 !important;
+}
+
+.accordion-body {
+    color: #212529 !important;
+}
+
+/* Offcanvas text */
+.offcanvas {
+    color: #212529 !important;
+}
+
+.offcanvas * {
+    color: #212529 !important;
+}
+
+/* Toast text */
+.toast {
+    color: #212529 !important;
+}
+
+.toast * {
+    color: #212529 !important;
+}
+
+/* Spinner text */
+.spinner-border + * {
+    color: #212529 !important;
+}
+
+/* Custom utility classes for text visibility */
+.text-visible {
+    color: #212529 !important;
+}
+
+.text-visible-white {
+    color: #ffffff !important;
+}
+
+.text-visible-muted {
+    color: #6c757d !important;
+}
+
+/* Ensure text is never transparent or invisible */
+* {
+    opacity: 1 !important;
+}
+
+/* Override any potential text-fill-color issues */
+* {
+    -webkit-text-fill-color: initial !important;
+}
+
+/* Additional modern design text fixes */
+.modern-section {
+    color: #1f2937 !important;
+}
+
+.modern-section h1, .modern-section h2, .modern-section h3, .modern-section h4, .modern-section h5, .modern-section h6 {
+    color: #1f2937 !important;
+}
+
+.modern-section p, .modern-section span, .modern-section div, .modern-section li {
+    color: #4b5563 !important;
+}
+
+/* Ensure gradient text is visible */
+.text-gradient-primary, .text-gradient-accent {
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+}
+
+/* Stats section specific fixes */
+.modern-stat-number {
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+}
+
+.modern-stat-label {
+    color: #d1d5db !important;
+}
+
+/* Hero section text visibility */
+.modern-hero-title {
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+}
+
+.modern-hero-subtitle {
+    color: #ffffff !important;
+    opacity: 0.9 !important;
+}
+
+/* Ensure all text in containers is visible */
+.modern-container * {
+    color: inherit !important;
+}
+
+/* Fix for any remaining invisible text */
+body * {
+    text-shadow: none !important;
+}
+
+/* Ensure proper contrast for all elements */
+.modern-card * {
+    text-shadow: none !important;
+}
+
+/* Force visibility for any hidden text */
+* {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Exception for intentionally hidden elements */
+.sr-only, [hidden], .d-none {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}

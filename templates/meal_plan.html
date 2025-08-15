@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Meal Plan - GeneFit{% endblock %}
+
+{% block content %}
+<!-- Uses global text visibility fix from base.html -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-utensils me-2"></i>Your Personalized Meal Plan</h2>
+        <p class="text-muted">Customized based on your genetic profile</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white text-center">
+            <div class="card-body">
+                <i class="fas fa-sun fa-2x mb-2"></i>
+                <h6>Breakfast</h6>
+                <small>Start your day right</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white text-center">
+            <div class="card-body">
+                <i class="fas fa-cloud-sun fa-2x mb-2"></i>
+                <h6>Lunch</h6>
+                <small>Midday fuel</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark text-center">
+            <div class="card-body">
+                <i class="fas fa-moon fa-2x mb-2"></i>
+                <h6>Dinner</h6>
+                <small>Evening nourishment</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white text-center">
+            <div class="card-body">
+                <i class="fas fa-cookie-bite fa-2x mb-2"></i>
+                <h6>Snacks</h6>
+                <small>Healthy options</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-sun me-2"></i>Breakfast Options</h5>
+            </div>
+            <div class="card-body">
+                {% for meal in meal_plan.breakfast %}
+                <div class="meal-item mb-3 p-3 border rounded">
+                    <h6 class="text-success">{{ meal }}</h6>
+                    <div class="meal-details">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>Prep time: 10-15 mins
+                            <span class="ms-3"><i class="fas fa-fire me-1"></i>~300-400 calories</span>
+                        </small>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="alert alert-light border-start border-success border-3">
+                    <small><strong>Tip:</strong> Start your day with protein and complex carbs for sustained energy.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-cloud-sun me-2"></i>Lunch Options</h5>
+            </div>
+            <div class="card-body">
+                {% for meal in meal_plan.lunch %}
+                <div class="meal-item mb-3 p-3 border rounded">
+                    <h6 class="text-primary">{{ meal }}</h6>
+                    <div class="meal-details">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>Prep time: 15-20 mins
+                            <span class="ms-3"><i class="fas fa-fire me-1"></i>~400-500 calories</span>
+                        </small>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="alert alert-light border-start border-primary border-3">
+                    <small><strong>Tip:</strong> Include lean protein and vegetables for optimal nutrition.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-moon me-2"></i>Dinner Options</h5>
+            </div>
+            <div class="card-body">
+                {% for meal in meal_plan.dinner %}
+                <div class="meal-item mb-3 p-3 border rounded">
+                    <h6 class="text-warning">{{ meal }}</h6>
+                    <div class="meal-details">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>Prep time: 20-30 mins
+                            <span class="ms-3"><i class="fas fa-fire me-1"></i>~350-450 calories</span>
+                        </small>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="alert alert-light border-start border-warning border-3">
+                    <small><strong>Tip:</strong> Keep dinner lighter and finish eating 2-3 hours before bed.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-cookie-bite me-2"></i>Healthy Snacks</h5>
+            </div>
+            <div class="card-body">
+                {% for snack in meal_plan.snacks %}
+                <div class="meal-item mb-3 p-3 border rounded">
+                    <h6 class="text-info">{{ snack }}</h6>
+                    <div class="meal-details">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>Ready in: 2-5 mins
+                            <span class="ms-3"><i class="fas fa-fire me-1"></i>~100-200 calories</span>
+                        </small>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="alert alert-light border-start border-info border-3">
+                    <small><strong>Tip:</strong> Choose snacks that combine protein and fiber for satiety.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Weekly Meal Planning Tips</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-shopping-cart me-2 text-primary"></i>Meal Prep Strategy</h6>
+                        <ul>
+                            <li>Plan your meals for the week on Sunday</li>
+                            <li>Prep proteins and vegetables in advance</li>
+                            <li>Cook grains in bulk and store in portions</li>
+                            <li>Keep healthy snacks readily available</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-balance-scale me-2 text-success"></i>Portion Guidelines</h6>
+                        <ul>
+                            <li>Protein: Palm-sized portion (3-4 oz)</li>
+                            <li>Vegetables: Fill half your plate</li>
+                            <li>Carbs: Cupped hand portion (1/2 cup)</li>
+                            <li>Fats: Thumb-sized portion (1 tbsp)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-week me-2"></i>Sample Weekly Schedule</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Breakfast</th>
+                                <th>Lunch</th>
+                                <th>Dinner</th>
+                                <th>Snack</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Monday</strong></td>
+                                <td>{{ meal_plan.breakfast[0] }}</td>
+                                <td>{{ meal_plan.lunch[0] }}</td>
+                                <td>{{ meal_plan.dinner[0] }}</td>
+                                <td>{{ meal_plan.snacks[0] }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tuesday</strong></td>
+                                <td>{{ meal_plan.breakfast[1] if meal_plan.breakfast|length > 1 else meal_plan.breakfast[0] }}</td>
+                                <td>{{ meal_plan.lunch[1] if meal_plan.lunch|length > 1 else meal_plan.lunch[0] }}</td>
+                                <td>{{ meal_plan.dinner[1] if meal_plan.dinner|length > 1 else meal_plan.dinner[0] }}</td>
+                                <td>{{ meal_plan.snacks[1] if meal_plan.snacks|length > 1 else meal_plan.snacks[0] }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wednesday</strong></td>
+                                <td>{{ meal_plan.breakfast[2] if meal_plan.breakfast|length > 2 else meal_plan.breakfast[0] }}</td>
+                                <td>{{ meal_plan.lunch[2] if meal_plan.lunch|length > 2 else meal_plan.lunch[0] }}</td>
+                                <td>{{ meal_plan.dinner[2] if meal_plan.dinner|length > 2 else meal_plan.dinner[0] }}</td>
+                                <td>{{ meal_plan.snacks[2] if meal_plan.snacks|length > 2 else meal_plan.snacks[0] }}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    <em>Continue rotating through your meal options for the rest of the week...</em>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary me-2">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <a href="{{ url_for('fitness_plan') }}" class="btn btn-primary">
+            <i class="fas fa-dumbbell me-2"></i>View Fitness Plan
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Add some interactivity to meal items
+document.addEventListener('DOMContentLoaded', function() {
+    const mealItems = document.querySelectorAll('.meal-item');
+    
+    mealItems.forEach(item => {
+        item.addEventListener('click', function() {
+            this.classList.toggle('selected');
+            if (this.classList.contains('selected')) {
+                this.style.backgroundColor = '#e3f2fd';
+                this.style.borderColor = '#2196f3';
+            } else {
+                this.style.backgroundColor = '';
+                this.style.borderColor = '';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - GeneFit{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-tachometer-alt me-2"></i>Your Personalized Dashboard</h2>
+        <p class="text-muted">Based on your genetic profile analysis</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-dna fa-2x mb-2"></i>
+                <h5>{{ genetic_data|length }}</h5>
+                <small>Traits Analyzed</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-utensils fa-2x mb-2"></i>
+                <h5>{{ recommendations.diet|length }}</h5>
+                <small>Diet Recommendations</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-pills fa-2x mb-2"></i>
+                <h5>{{ recommendations.supplements|length }}</h5>
+                <small>Supplement Suggestions</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-heart fa-2x mb-2"></i>
+                <h5>{{ recommendations.lifestyle|length }}</h5>
+                <small>Lifestyle Tips</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-utensils me-2"></i>Dietary Recommendations</h5>
+            </div>
+            <div class="card-body">
+                {% if recommendations.diet %}
+                    {% for rec in recommendations.diet %}
+                    <div class="alert alert-light border-start border-success border-3 mb-3">
+                        <h6 class="text-success">{{ rec.trait }}</h6>
+                        <p class="mb-0">{{ rec.recommendation }}</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No specific dietary restrictions identified.</p>
+                {% endif %}
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('meal_plan') }}" class="btn btn-success">
+                        <i class="fas fa-calendar-alt me-2"></i>View Meal Plan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-dumbbell me-2"></i>Fitness Insights</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-light border-start border-primary border-3 mb-3">
+                    <h6 class="text-primary">Recommended Training Style</h6>
+                    <p class="mb-0">Based on your genetic profile, a mixed training approach combining strength and endurance work is recommended.</p>
+                </div>
+                <div class="alert alert-light border-start border-primary border-3 mb-3">
+                    <h6 class="text-primary">Recovery Needs</h6>
+                    <p class="mb-0">Your genetic variants suggest standard recovery times. Listen to your body and ensure adequate rest between sessions.</p>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('fitness_plan') }}" class="btn btn-primary">
+                        <i class="fas fa-running me-2"></i>View Fitness Plan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if recommendations.supplements %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-pills me-2"></i>Supplement Recommendations</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for rec in recommendations.supplements %}
+                    <div class="col-md-6 mb-3">
+                        <div class="alert alert-warning">
+                            <h6>{{ rec.trait }}</h6>
+                            <p class="mb-0">{{ rec.recommendation }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if recommendations.lifestyle %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-heart me-2"></i>Lifestyle Recommendations</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for rec in recommendations.lifestyle %}
+                    <div class="col-md-6 mb-3">
+                        <div class="alert alert-info">
+                            <h6>{{ rec.trait }}</h6>
+                            <p class="mb-0">{{ rec.recommendation }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Your Genetic Profile Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Genetic Trait</th>
+                                <th>Your Variant</th>
+                                <th>Risk Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for trait_id, variant in genetic_data.items() %}
+                            <tr>
+                                <td>{{ trait_id.replace('_', ' ').title() }}</td>
+                                <td><code>{{ variant }}</code></td>
+                                <td>
+                                    {% set risk_class = 'success' if variant in ['CC', 'AA', 'GG'] else 'warning' if variant in ['CT', 'AC', 'GT'] else 'danger' %}
+                                    <span class="badge bg-{{ risk_class }}">
+                                        {% if variant in ['CC', 'AA', 'GG'] %}Low{% elif variant in ['CT', 'AC', 'GT'] %}Medium{% else %}High{% endif %}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h6><i class="fas fa-info-circle me-2"></i>Next Steps</h6>
+            <ul class="mb-0">
+                <li>Review your personalized <a href="{{ url_for('meal_plan') }}">meal plan</a></li>
+                <li>Check out your customized <a href="{{ url_for('fitness_plan') }}">fitness routine</a></li>
+                <li>Consider consulting with a healthcare professional for personalized advice</li>
+                <li>Monitor your progress and adjust plans as needed</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - GeneFit{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mb-3">
+                        <i class="fas fa-user-plus fa-3x text-success"></i>
+                    </div>
+                    <h2 class="fw-bold text-dark">Create Your Account</h2>
+                    <p class="text-muted">Join GeneFit and start your personalized health journey</p>
+                </div>
+
+                <form method="POST" class="needs-validation" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Personal Information -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="{{ form.first_name.id }}" class="form-label fw-semibold">
+                                <i class="fas fa-user me-2 text-primary"></i>First Name
+                            </label>
+                            {{ form.first_name(class="form-control form-control-lg rounded-3", placeholder="John") }}
+                            {% if form.first_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.first_name.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.last_name.id }}" class="form-label fw-semibold">
+                                <i class="fas fa-user me-2 text-primary"></i>Last Name
+                            </label>
+                            {{ form.last_name(class="form-control form-control-lg rounded-3", placeholder="Doe") }}
+                            {% if form.last_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.last_name.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Account Information -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="{{ form.username.id }}" class="form-label fw-semibold">
+                                <i class="fas fa-at me-2 text-primary"></i>Username
+                            </label>
+                            {{ form.username(class="form-control form-control-lg rounded-3", placeholder="johndoe") }}
+                            {% if form.username.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.username.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.email.id }}" class="form-label fw-semibold">
+                                <i class="fas fa-envelope me-2 text-primary"></i>Email
+                            </label>
+                            {{ form.email(class="form-control form-control-lg rounded-3", placeholder="john@example.com") }}
+                            {% if form.email.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.email.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="{{ form.password.id }}" class="form-label fw-semibold">
+                                <i class="fas fa-lock me-2 text-primary"></i>Password
+                            </label>
+                            <div class="input-group">
+                                {{ form.password(class="form-control form-control-lg rounded-3", placeholder="Enter password", id="passwordInput") }}
+                                <button class="btn btn-outline-secondary rounded-3" type="button" id="togglePassword">
+                                    <i class="fas fa-eye" id="togglePasswordIcon"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength mt-2">
+                                <div class="progress" style="height: 4px;">
+                                    <div class="progress-bar" id="passwordStrength" role="progressbar" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted" id="passwordStrengthText">Password strength</small>
+                            </div>
+                            {% if form.password.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.confirm_password.id }}" class="form-label fw-semibold">
+                                <i class="fas fa-lock me-2 text-primary"></i>Confirm Password
+                            </label>
+                            {{ form.confirm_password(class="form-control form-control-lg rounded-3", placeholder="Confirm password") }}
+                            {% if form.confirm_password.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.confirm_password.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Physical Information -->
+                    <div class="card bg-light rounded-3 p-4 mb-4">
+                        <h6 class="fw-semibold mb-3">
+                            <i class="fas fa-user-md me-2 text-success"></i>Physical Information
+                        </h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="{{ form.age.id }}" class="form-label">Age</label>
+                                {{ form.age(class="form-control rounded-3", placeholder="25") }}
+                                {% if form.age.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.age.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3">
+                                <label for="{{ form.gender.id }}" class="form-label">Gender</label>
+                                {{ form.gender(class="form-select rounded-3") }}
+                                {% if form.gender.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.gender.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3">
+                                <label for="{{ form.height.id }}" class="form-label">Height (cm)</label>
+                                {{ form.height(class="form-control rounded-3", placeholder="170") }}
+                                {% if form.height.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.height.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3">
+                                <label for="{{ form.weight.id }}" class="form-label">Weight (kg)</label>
+                                {{ form.weight(class="form-control rounded-3", placeholder="70") }}
+                                {% if form.weight.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.weight.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <label for="{{ form.activity_level.id }}" class="form-label">Activity Level</label>
+                                {{ form.activity_level(class="form-select rounded-3") }}
+                                {% if form.activity_level.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.activity_level.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label text-muted" for="agreeTerms">
+                            I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and 
+                            <a href="#" class="text-decoration-none">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100 rounded-3 mb-4">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </button>
+
+                    <div class="text-center">
+                        <p class="text-muted mb-0">
+                            Already have an account? 
+                            <a href="{{ url_for('login') }}" class="text-decoration-none fw-semibold">Sign in here</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="alert alert-info mt-4 rounded-3" role="alert">
+            <i class="fas fa-shield-alt me-2"></i>
+            <strong>Your Privacy Matters:</strong> All personal and genetic information is encrypted and stored securely. We never share your data with third parties.
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password toggle functionality
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('passwordInput');
+    const toggleIcon = document.getElementById('togglePasswordIcon');
+
+    if (togglePassword) {
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            if (type === 'password') {
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            } else {
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            }
+        });
+    }
+
+    // Password strength checker
+    const passwordStrengthBar = document.getElementById('passwordStrength');
+    const passwordStrengthText = document.getElementById('passwordStrengthText');
+
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        const strength = calculatePasswordStrength(password);
+        
+        passwordStrengthBar.style.width = strength.percentage + '%';
+        passwordStrengthBar.className = 'progress-bar ' + strength.class;
+        passwordStrengthText.textContent = strength.text;
+    });
+
+    function calculatePasswordStrength(password) {
+        let score = 0;
+        let feedback = [];
+
+        if (password.length >= 8) score += 25;
+        else feedback.push('at least 8 characters');
+
+        if (/[a-z]/.test(password)) score += 25;
+        else feedback.push('lowercase letter');
+
+        if (/[A-Z]/.test(password)) score += 25;
+        else feedback.push('uppercase letter');
+
+        if (/[0-9]/.test(password)) score += 25;
+        else feedback.push('number');
+
+        if (/[^A-Za-z0-9]/.test(password)) score += 10;
+
+        let result = {
+            percentage: Math.min(score, 100),
+            class: '',
+            text: ''
+        };
+
+        if (score < 25) {
+            result.class = 'bg-danger';
+            result.text = 'Weak - Add ' + feedback.join(', ');
+        } else if (score < 50) {
+            result.class = 'bg-warning';
+            result.text = 'Fair - Add ' + feedback.join(', ');
+        } else if (score < 75) {
+            result.class = 'bg-info';
+            result.text = 'Good';
+        } else {
+            result.class = 'bg-success';
+            result.text = 'Strong';
+        }
+
+        return result;
+    }
+
+    // BMI Calculator
+    const heightInput = document.getElementById('height');
+    const weightInput = document.getElementById('weight');
+
+    function calculateBMI() {
+        const height = parseFloat(heightInput.value);
+        const weight = parseFloat(weightInput.value);
+
+        if (height && weight) {
+            const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+            let category = '';
+
+            if (bmi < 18.5) category = 'Underweight';
+            else if (bmi < 25) category = 'Normal';
+            else if (bmi < 30) category = 'Overweight';
+            else category = 'Obese';
+
+            // Show BMI info (you can add a display element for this)
+            console.log(`BMI: ${bmi} (${category})`);
+        }
+    }
+
+    if (heightInput && weightInput) {
+        heightInput.addEventListener('input', calculateBMI);
+        weightInput.addEventListener('input', calculateBMI);
+    }
+
+    // Form validation
+    const form = document.querySelector('.needs-validation');
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    });
+
+    // Add loading state to submit button
+    form.addEventListener('submit', function() {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+        submitBtn.disabled = true;
+        
+        // Re-enable button after 10 seconds (in case of error)
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 10000);
+    });
+});
+</script>
+{% endblock %}

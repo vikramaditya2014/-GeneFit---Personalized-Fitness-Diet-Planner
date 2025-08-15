@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - GeneFit{% endblock %}
+
+{% block content %}
+<div class="modern-section" style="padding: 4rem 0;">
+    <div class="modern-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <!-- Glassmorphism Register Card -->
+                <div class="glass-card animate-fade-up">
+                    <div class="modern-card-header modern-text-center">
+                        <div class="modern-feature-icon animate-bounce" style="width: 80px; height: 80px; margin: 0 auto 1rem;">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h1 style="font-size: 2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Join GeneFit</h1>
+                        <p class="modern-text-secondary">Create your account and start your personalized health journey</p>
+                    </div>
+
+                    <div class="modern-card-body">
+                        <!-- Flash Messages -->
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="modern-alert modern-alert-{{ 'error' if category == 'error' else category }}">
+                                        <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'check-circle' }} me-2"></i>
+                                        {{ message }}
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        <!-- Modern Registration Form -->
+                        <form method="POST" id="registerForm">
+                            {{ form.hidden_tag() }}
+                            
+                            <!-- Section 1: Basic Information -->
+                            <div class="mb-5">
+                                <h3 class="d-flex align-items-center mb-4" style="color: var(--primary-600); font-size: 1.5rem;">
+                                    <span class="badge bg-primary text-white me-3" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">1</span>
+                                    Basic Information
+                                </h3>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-user me-2"></i>{{ form.first_name.label.text }}
+                                            </label>
+                                            {{ form.first_name(class="modern-input", placeholder="Enter your first name") }}
+                                            {% if form.first_name.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.first_name.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-user me-2"></i>{{ form.last_name.label.text }}
+                                            </label>
+                                            {{ form.last_name(class="modern-input", placeholder="Enter your last name") }}
+                                            {% if form.last_name.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.last_name.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-at me-2"></i>{{ form.username.label.text }}
+                                            </label>
+                                            {{ form.username(class="modern-input", placeholder="Choose a unique username") }}
+                                            {% if form.username.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.username.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-envelope me-2"></i>{{ form.email.label.text }}
+                                            </label>
+                                            {{ form.email(class="modern-input", placeholder="Enter your email address") }}
+                                            {% if form.email.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.email.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-lock me-2"></i>{{ form.password.label.text }}
+                                            </label>
+                                            {{ form.password(class="modern-input", placeholder="Create a strong password") }}
+                                            {% if form.password.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.password.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-lock me-2"></i>{{ form.confirm_password.label.text }}
+                                            </label>
+                                            {{ form.confirm_password(class="modern-input", placeholder="Confirm your password") }}
+                                            {% if form.confirm_password.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.confirm_password.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section 2: Health Information -->
+                            <div class="mb-5">
+                                <h3 class="d-flex align-items-center mb-4" style="color: var(--secondary-600); font-size: 1.5rem;">
+                                    <span class="badge bg-success text-white me-3" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">2</span>
+                                    Health Profile
+                                </h3>
+                                
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-birthday-cake me-2"></i>{{ form.age.label.text }}
+                                            </label>
+                                            {{ form.age(class="modern-input", placeholder="Your age") }}
+                                            {% if form.age.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.age.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-ruler-vertical me-2"></i>{{ form.height.label.text }}
+                                            </label>
+                                            {{ form.height(class="modern-input", placeholder="Height in cm") }}
+                                            {% if form.height.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.height.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-weight me-2"></i>{{ form.weight.label.text }}
+                                            </label>
+                                            {{ form.weight(class="modern-input", placeholder="Weight in kg") }}
+                                            {% if form.weight.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.weight.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-venus-mars me-2"></i>{{ form.gender.label.text }}
+                                            </label>
+                                            {{ form.gender(class="modern-input") }}
+                                            {% if form.gender.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.gender.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="modern-form-group">
+                                            <label class="modern-label">
+                                                <i class="fas fa-running me-2"></i>{{ form.activity_level.label.text }}
+                                            </label>
+                                            {{ form.activity_level(class="modern-input") }}
+                                            {% if form.activity_level.errors %}
+                                                <div class="text-danger mt-2">
+                                                    {% for error in form.activity_level.errors %}
+                                                        <small><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</small>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="modern-btn modern-btn-primary modern-btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>
+                                    Create My Account
+                                </button>
+                            </div>
+
+                            <!-- Login Link -->
+                            <div class="text-center mt-4">
+                                <p class="modern-text-secondary mb-0">
+                                    Already have an account? 
+                                    <a href="{{ url_for('login') }}" class="modern-text-primary text-decoration-none fw-semibold">
+                                        Sign in here
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+// Form validation and progress tracking
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('registerForm');
+    const inputs = form.querySelectorAll('.modern-input');
+    
+    // Add input animations
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+            this.style.borderColor = 'var(--primary-400)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+            this.style.borderColor = '';
+            
+            // Validate field
+            if (this.value.trim()) {
+                this.style.borderColor = 'var(--success)';
+                this.parentElement.classList.add('completed');
+            } else {
+                this.parentElement.classList.remove('completed');
+            }
+        });
+        
+        input.addEventListener('input', function() {
+            if (this.value.trim()) {
+                this.parentElement.classList.add('has-value');
+            } else {
+                this.parentElement.classList.remove('has-value');
+            }
+        });
+    });
+    
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+        submitBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}

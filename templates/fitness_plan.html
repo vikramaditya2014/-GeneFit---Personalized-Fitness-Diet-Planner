@@ -1,0 +1,429 @@
+{% extends "base.html" %}
+
+{% block title %}Fitness Plan - GeneFit{% endblock %}
+
+{% block content %}
+<!-- Uses global text visibility fix from base.html -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-dumbbell me-2"></i>Your Personalized Fitness Plan</h2>
+        <p class="text-muted">Optimized based on your genetic profile</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white text-center">
+            <div class="card-body">
+                <i class="fas fa-running fa-2x mb-2"></i>
+                <h6>{{ fitness_plan.name }}</h6>
+                <small>Your training style</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white text-center">
+            <div class="card-body">
+                <i class="fas fa-clock fa-2x mb-2"></i>
+                <h6>{{ fitness_plan.duration }}</h6>
+                <small>Session length</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark text-center">
+            <div class="card-body">
+                <i class="fas fa-calendar fa-2x mb-2"></i>
+                <h6>{{ fitness_plan.frequency }}</h6>
+                <small>Weekly frequency</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white text-center">
+            <div class="card-body">
+                <i class="fas fa-fire fa-2x mb-2"></i>
+                <h6>{{ fitness_plan.exercises|length }}</h6>
+                <small>Exercise types</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-week me-2"></i>Weekly Schedule</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Workout</th>
+                                <th>Duration</th>
+                                <th>Intensity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for day, workout in fitness_plan.weekly_schedule.items() %}
+                            <tr>
+                                <td><strong>{{ day }}</strong></td>
+                                <td>
+                                    {{ workout }}
+                                    {% if 'Rest' not in workout %}
+                                    <button class="btn btn-sm btn-outline-primary ms-2" onclick="showWorkoutDetails('{{ day }}', '{{ workout }}')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if 'Rest' in workout %}
+                                    -
+                                    {% else %}
+                                    {{ fitness_plan.duration }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if 'Rest' in workout %}
+                                    <span class="badge bg-success">Recovery</span>
+                                    {% elif 'HIIT' in workout %}
+                                    <span class="badge bg-danger">High</span>
+                                    {% elif 'Strength' in workout %}
+                                    <span class="badge bg-warning">Medium-High</span>
+                                    {% elif 'Yoga' in workout or 'Walk' in workout %}
+                                    <span class="badge bg-info">Low</span>
+                                    {% else %}
+                                    <span class="badge bg-primary">Medium</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Recommended Exercises</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for exercise in fitness_plan.exercises %}
+                    <div class="col-md-6 mb-3">
+                        <div class="exercise-card p-3 border rounded">
+                            <h6 class="text-success">
+                                <i class="fas fa-play-circle me-2"></i>{{ exercise }}
+                            </h6>
+                            <div class="exercise-details">
+                                {% if 'Running' in exercise %}
+                                <small class="text-muted">
+                                    <strong>Benefits:</strong> Cardiovascular health, endurance<br>
+                                    <strong>Tips:</strong> Start slow, maintain steady pace
+                                </small>
+                                {% elif 'Weight lifting' in exercise %}
+                                <small class="text-muted">
+                                    <strong>Benefits:</strong> Muscle strength, bone density<br>
+                                    <strong>Tips:</strong> Focus on form, progressive overload
+                                </small>
+                                {% elif 'Swimming' in exercise %}
+                                <small class="text-muted">
+                                    <strong>Benefits:</strong> Full-body workout, low impact<br>
+                                    <strong>Tips:</strong> Vary strokes, focus on technique
+                                </small>
+                                {% elif 'HIIT' in exercise %}
+                                <small class="text-muted">
+                                    <strong>Benefits:</strong> Fat burning, time efficient<br>
+                                    <strong>Tips:</strong> High intensity, adequate rest
+                                </small>
+                                {% elif 'Yoga' in exercise %}
+                                <small class="text-muted">
+                                    <strong>Benefits:</strong> Flexibility, stress relief<br>
+                                    <strong>Tips:</strong> Focus on breathing, hold poses
+                                </small>
+                                {% else %}
+                                <small class="text-muted">
+                                    <strong>Benefits:</strong> Overall fitness improvement<br>
+                                    <strong>Tips:</strong> Maintain consistency, listen to your body
+                                </small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-heartbeat me-2"></i>Fitness Goals</h5>
+            </div>
+            <div class="card-body">
+                <div class="goal-item mb-3">
+                    <h6><i class="fas fa-target me-2 text-primary"></i>Primary Goal</h6>
+                    <p class="mb-0">Improve overall fitness and health</p>
+                </div>
+                <div class="goal-item mb-3">
+                    <h6><i class="fas fa-chart-line me-2 text-success"></i>Progress Tracking</h6>
+                    <p class="mb-0">Monitor strength, endurance, and flexibility improvements</p>
+                </div>
+                <div class="goal-item mb-3">
+                    <h6><i class="fas fa-calendar-check me-2 text-info"></i>Timeline</h6>
+                    <p class="mb-0">See results in 4-6 weeks with consistent training</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Safety Tips</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Always warm up before exercising</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Stay hydrated throughout workouts</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Listen to your body and rest when needed</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Use proper form to prevent injury</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Cool down and stretch after workouts</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Progress Tracking</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Weekly Workouts Completed</label>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 0%" id="weeklyProgress">0/5</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Monthly Goal Progress</label>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 0%" id="monthlyProgress">0%</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="updateProgress()">
+                    <i class="fas fa-plus me-2"></i>Log Workout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary me-2">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <a href="{{ url_for('meal_plan') }}" class="btn btn-success">
+            <i class="fas fa-utensils me-2"></i>View Meal Plan
+        </a>
+    </div>
+</div>
+
+<!-- Workout Details Modal -->
+<div class="modal fade" id="workoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="workoutModalTitle">Workout Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="workoutModalBody">
+                <!-- Workout details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Start Workout</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let weeklyWorkouts = 0;
+let monthlyWorkouts = 0;
+
+function showWorkoutDetails(day, workout) {
+    const modal = new bootstrap.Modal(document.getElementById('workoutModal'));
+    document.getElementById('workoutModalTitle').textContent = `${day} - ${workout}`;
+    
+    let workoutDetails = '';
+    
+    if (workout.includes('Strength Training - Upper Body')) {
+        workoutDetails = `
+            <h6>Upper Body Strength Training</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Exercises:</h6>
+                    <ul>
+                        <li>Push-ups: 3 sets x 10-15 reps</li>
+                        <li>Pull-ups/Rows: 3 sets x 8-12 reps</li>
+                        <li>Shoulder Press: 3 sets x 10-12 reps</li>
+                        <li>Chest Press: 3 sets x 10-12 reps</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Tips:</h6>
+                    <ul>
+                        <li>Warm up for 5-10 minutes</li>
+                        <li>Rest 60-90 seconds between sets</li>
+                        <li>Focus on controlled movements</li>
+                        <li>Cool down with stretching</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    } else if (workout.includes('Strength Training - Lower Body')) {
+        workoutDetails = `
+            <h6>Lower Body Strength Training</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Exercises:</h6>
+                    <ul>
+                        <li>Squats: 3 sets x 12-15 reps</li>
+                        <li>Lunges: 3 sets x 10 reps each leg</li>
+                        <li>Deadlifts: 3 sets x 10-12 reps</li>
+                        <li>Calf Raises: 3 sets x 15-20 reps</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Tips:</h6>
+                    <ul>
+                        <li>Maintain proper form</li>
+                        <li>Engage your core</li>
+                        <li>Control the descent</li>
+                        <li>Stretch afterwards</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    } else if (workout.includes('HIIT')) {
+        workoutDetails = `
+            <h6>High-Intensity Interval Training</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Circuit (4 rounds):</h6>
+                    <ul>
+                        <li>Burpees: 30 seconds</li>
+                        <li>Mountain Climbers: 30 seconds</li>
+                        <li>Jump Squats: 30 seconds</li>
+                        <li>Rest: 60 seconds</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Guidelines:</h6>
+                    <ul>
+                        <li>Work at 80-90% effort</li>
+                        <li>Focus on intensity over duration</li>
+                        <li>Modify exercises as needed</li>
+                        <li>Stay hydrated</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    } else if (workout.includes('Cardio')) {
+        workoutDetails = `
+            <h6>Cardiovascular Training</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Options:</h6>
+                    <ul>
+                        <li>Running: 30 minutes steady pace</li>
+                        <li>Cycling: 30-45 minutes</li>
+                        <li>Swimming: 30 minutes</li>
+                        <li>Rowing: 20-30 minutes</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Intensity Guide:</h6>
+                    <ul>
+                        <li>Should be able to hold conversation</li>
+                        <li>Heart rate: 60-70% max</li>
+                        <li>Gradually increase duration</li>
+                        <li>Listen to your body</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    } else if (workout.includes('Yoga')) {
+        workoutDetails = `
+            <h6>Yoga/Flexibility Session</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Focus Areas:</h6>
+                    <ul>
+                        <li>Sun Salutations: 5-10 rounds</li>
+                        <li>Hip openers</li>
+                        <li>Spinal twists</li>
+                        <li>Relaxation poses</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Benefits:</h6>
+                    <ul>
+                        <li>Improved flexibility</li>
+                        <li>Stress reduction</li>
+                        <li>Better balance</li>
+                        <li>Enhanced recovery</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    }
+    
+    document.getElementById('workoutModalBody').innerHTML = workoutDetails;
+    modal.show();
+}
+
+function updateProgress() {
+    weeklyWorkouts++;
+    monthlyWorkouts++;
+    
+    const weeklyPercent = Math.min((weeklyWorkouts / 5) * 100, 100);
+    const monthlyPercent = Math.min((monthlyWorkouts / 20) * 100, 100);
+    
+    document.getElementById('weeklyProgress').style.width = weeklyPercent + '%';
+    document.getElementById('weeklyProgress').textContent = `${weeklyWorkouts}/5`;
+    
+    document.getElementById('monthlyProgress').style.width = monthlyPercent + '%';
+    document.getElementById('monthlyProgress').textContent = Math.round(monthlyPercent) + '%';
+    
+    if (weeklyWorkouts >= 5) {
+        alert('Congratulations! You\'ve completed your weekly fitness goal!');
+        weeklyWorkouts = 0; // Reset for next week
+    }
+}
+
+// Add click handlers for exercise cards
+document.addEventListener('DOMContentLoaded', function() {
+    const exerciseCards = document.querySelectorAll('.exercise-card');
+    
+    exerciseCards.forEach(card => {
+        card.addEventListener('click', function() {
+            this.classList.toggle('selected');
+            if (this.classList.contains('selected')) {
+                this.style.backgroundColor = '#e8f5e8';
+                this.style.borderColor = '#28a745';
+            } else {
+                this.style.backgroundColor = '';
+                this.style.borderColor = '';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

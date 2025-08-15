@@ -1,0 +1,162 @@
+/* CRITICAL CARD TEXT VISIBILITY FIX */
+/* This file specifically targets card body text visibility issues */
+
+/* Default card text - dark text on light backgrounds */
+.card:not([class*="bg-"]):not(.text-white),
+.card:not([class*="bg-"]):not(.text-white) *,
+.card.bg-light,
+.card.bg-light *,
+.card.bg-white,
+.card.bg-white *,
+.card.bg-transparent,
+.card.bg-transparent * {
+    color: #212529 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #212529 !important;
+    text-fill-color: #212529 !important;
+}
+
+/* Specific element targeting within cards */
+.card p,
+.card span,
+.card div,
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.card h5,
+.card h6,
+.card small,
+.card li,
+.card td,
+.card th,
+.card label,
+.card strong,
+.card em,
+.card code,
+.card pre {
+    color: #212529 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #212529 !important;
+    text-fill-color: #212529 !important;
+}
+
+/* Card body specific targeting */
+.card-body p,
+.card-body span,
+.card-body div,
+.card-body h1,
+.card-body h2,
+.card-body h3,
+.card-body h4,
+.card-body h5,
+.card-body h6,
+.card-body small,
+.card-body li,
+.card-body td,
+.card-body th,
+.card-body label,
+.card-body strong,
+.card-body em,
+.card-body code,
+.card-body pre {
+    color: #212529 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #212529 !important;
+    text-fill-color: #212529 !important;
+}
+
+/* Muted text in cards */
+.card .text-muted,
+.card-body .text-muted {
+    color: #6c757d !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #6c757d !important;
+    text-fill-color: #6c757d !important;
+}
+
+/* Override for cards with colored backgrounds */
+.card.bg-primary,
+.card.bg-primary *,
+.card.bg-success,
+.card.bg-success *,
+.card.bg-info,
+.card.bg-info *,
+.card.bg-danger,
+.card.bg-danger *,
+.card.bg-dark,
+.card.bg-dark *,
+.card.text-white,
+.card.text-white * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-fill-color: #ffffff !important;
+}
+
+/* Warning cards should have dark text */
+.card.bg-warning,
+.card.bg-warning *,
+.card.bg-light,
+.card.bg-light * {
+    color: #212529 !important;
+    -webkit-text-fill-color: #212529 !important;
+    text-fill-color: #212529 !important;
+}
+
+/* Gradient backgrounds */
+.card.bg-gradient-primary,
+.card.bg-gradient-primary *,
+.card.bg-gradient-success,
+.card.bg-gradient-success *,
+.card.bg-gradient-info,
+.card.bg-gradient-info *,
+.card.bg-gradient-danger,
+.card.bg-gradient-danger *,
+.card.bg-gradient-dark,
+.card.bg-gradient-dark * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-fill-color: #ffffff !important;
+}
+
+.card.bg-gradient-warning,
+.card.bg-gradient-warning *,
+.card.bg-gradient-light,
+.card.bg-gradient-light * {
+    color: #212529 !important;
+    -webkit-text-fill-color: #212529 !important;
+    text-fill-color: #212529 !important;
+}
+
+/* Ensure no transparent or invisible text */
+.card * {
+    visibility: visible !important;
+    display: initial !important;
+}
+
+/* Remove any potential text shadows that might hide text */
+.card *,
+.card-body *,
+.card-header *,
+.card-footer * {
+    text-shadow: none !important;
+}
+
+/* Force font weight to be readable */
+.card *,
+.card-body *,
+.card-header *,
+.card-footer * {
+    font-weight: inherit !important;
+}
+
+/* Ensure background doesn't interfere with text */
+.card-body {
+    background-color: transparent !important;
+}
+
+/* Override any potential CSS that might be hiding text */
+.card * {
+    transform: none !important;
+    filter: none !important;
+}

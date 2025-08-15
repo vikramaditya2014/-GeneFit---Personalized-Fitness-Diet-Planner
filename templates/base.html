@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GeneFit - Personalized Health & Fitness{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/modern-elegant.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/text-visibility-fix.css') }}" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Enhanced Text Visibility Fix -->
+    <style>
+        /* COMPREHENSIVE text visibility fix - keep original design */
+        
+        /* Default text colors for light backgrounds */
+        body {
+            color: #212529 !important;
+            background-color: #ffffff;
+        }
+        
+        p, span, div, li, td, th, label, small, strong, em {
+            color: #212529 !important;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: #212529 !important;
+        }
+        
+        .text-muted {
+            color: #6c757d !important;
+        }
+        
+        /* Card body text - MAIN FIX for light cards */
+        .card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-info"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-gradient"]):not(.text-white) .card-body,
+        .card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-info"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-gradient"]):not(.text-white) .card-body *,
+        .card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-info"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-gradient"]):not(.text-white) .card-header,
+        .card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-info"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-gradient"]):not(.text-white) .card-header *,
+        .card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-info"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-gradient"]):not(.text-white) .card-footer,
+        .card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-info"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-gradient"]):not(.text-white) .card-footer * {
+            color: #212529 !important;
+        }
+        
+        .card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-info"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-gradient"]):not(.text-white) .text-muted {
+            color: #6c757d !important;
+        }
+        
+        /* DARK BACKGROUND ELEMENTS - WHITE TEXT */
+        
+        /* Dark background cards */
+        .card.bg-primary,
+        .card.bg-primary *,
+        .card.bg-success,
+        .card.bg-success *,
+        .card.bg-info,
+        .card.bg-info *,
+        .card.bg-danger,
+        .card.bg-danger *,
+        .card.bg-dark,
+        .card.bg-dark *,
+        .card.bg-secondary,
+        .card.bg-secondary *,
+        .card.bg-gradient-primary,
+        .card.bg-gradient-primary *,
+        .card.bg-gradient-success,
+        .card.bg-gradient-success *,
+        .card.bg-gradient-info,
+        .card.bg-gradient-info *,
+        .card.bg-gradient-danger,
+        .card.bg-gradient-danger *,
+        .card.bg-gradient-dark,
+        .card.bg-gradient-dark *,
+        .card.bg-gradient-secondary,
+        .card.bg-gradient-secondary *,
+        .card.text-white,
+        .card.text-white * {
+            color: #ffffff !important;
+        }
+        
+        /* Hero sections - WHITE TEXT */
+        .hero-section,
+        .hero-section *,
+        .hero-section h1,
+        .hero-section h2,
+        .hero-section h3,
+        .hero-section h4,
+        .hero-section h5,
+        .hero-section h6,
+        .hero-section p,
+        .hero-section span,
+        .hero-section div,
+        .hero-section .lead {
+            color: #ffffff !important;
+        }
+        
+        .hero-section .text-muted {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        
+        /* CTA sections - WHITE TEXT */
+        .cta-section,
+        .cta-section *,
+        .bg-gradient-primary,
+        .bg-gradient-primary *,
+        .bg-gradient-primary h1,
+        .bg-gradient-primary h2,
+        .bg-gradient-primary h3,
+        .bg-gradient-primary h4,
+        .bg-gradient-primary h5,
+        .bg-gradient-primary h6,
+        .bg-gradient-primary p,
+        .bg-gradient-primary span,
+        .bg-gradient-primary div,
+        .bg-gradient-primary .lead {
+            color: #ffffff !important;
+        }
+        
+        .bg-gradient-primary .text-muted {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        
+        /* Navigation - WHITE TEXT */
+        .navbar-dark .navbar-nav .nav-link,
+        .navbar-dark .navbar-brand,
+        .navbar-dark .navbar-brand *,
+        .bg-gradient-primary .navbar-nav .nav-link,
+        .bg-gradient-primary .navbar-brand,
+        .bg-gradient-primary .navbar-brand * {
+            color: #ffffff !important;
+        }
+        
+        /* Footer - WHITE TEXT */
+        .bg-dark,
+        .bg-dark *,
+        .bg-dark h1,
+        .bg-dark h2,
+        .bg-dark h3,
+        .bg-dark h4,
+        .bg-dark h5,
+        .bg-dark h6,
+        .bg-dark p,
+        .bg-dark span,
+        .bg-dark div,
+        .bg-dark a,
+        footer,
+        footer *,
+        footer h1,
+        footer h2,
+        footer h3,
+        footer h4,
+        footer h5,
+        footer h6,
+        footer p,
+        footer span,
+        footer div,
+        footer a {
+            color: #ffffff !important;
+        }
+        
+        /* Any element with text-white class */
+        .text-white,
+        .text-white *,
+        .text-white h1,
+        .text-white h2,
+        .text-white h3,
+        .text-white h4,
+        .text-white h5,
+        .text-white h6,
+        .text-white p,
+        .text-white span,
+        .text-white div {
+            color: #ffffff !important;
+        }
+        
+        /* Forms - always dark text */
+        .form-control, 
+        .form-select, 
+        .form-label, 
+        .form-check-label,
+        input,
+        textarea,
+        select {
+            color: #212529 !important;
+            background-color: #ffffff !important;
+        }
+        
+        /* Buttons - preserve original colors */
+        .btn-warning {
+            color: #212529 !important;
+        }
+        
+        .btn-outline-light {
+            color: #ffffff !important;
+        }
+        
+        /* Ensure all text is visible */
+        * {
+            opacity: 1 !important;
+            -webkit-text-fill-color: inherit !important;
+        }
+        
+        /* Alert text */
+        .alert-info,
+        .alert-info * {
+            color: #212529 !important;
+        }
+        
+        /* Badge text visibility */
+        .badge {
+            color: #ffffff !important;
+        }
+        
+        .badge.bg-light,
+        .badge.bg-warning {
+            color: #212529 !important;
+        }
+    </style>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    <!-- Modern Navigation -->
+    <nav class="modern-navbar">
+        <div class="modern-container">
+            <div class="modern-navbar-content">
+                <a class="modern-navbar-brand" href="{{ url_for('index') }}">
+                    <i class="fas fa-dna me-2"></i>GeneFit
+                </a>
+                
+                <div class="modern-nav-links">
+                    <a class="modern-nav-link {{ 'active' if request.endpoint == 'index' }}" href="{{ url_for('index') }}">
+                        <i class="fas fa-home me-1"></i>Home
+                    </a>
+                    {% if current_user.is_authenticated %}
+                    <a class="modern-nav-link {{ 'active' if request.endpoint == 'dashboard' }}" href="{{ url_for('dashboard') }}">
+                        <i class="fas fa-chart-line me-1"></i>Dashboard
+                    </a>
+                    <a class="modern-nav-link {{ 'active' if request.endpoint == 'genetic_test' }}" href="{{ url_for('genetic_test') }}">
+                        <i class="fas fa-microscope me-1"></i>Genetic Test
+                    </a>
+                    <a class="modern-nav-link {{ 'active' if request.endpoint == 'meal_plan' }}" href="{{ url_for('meal_plan') }}">
+                        <i class="fas fa-utensils me-1"></i>Meal Plan
+                    </a>
+                    <a class="modern-nav-link {{ 'active' if request.endpoint == 'fitness_plan' }}" href="{{ url_for('fitness_plan') }}">
+                        <i class="fas fa-dumbbell me-1"></i>Fitness Plan
+                    </a>
+                    <a class="modern-nav-link" href="{{ url_for('profile') }}">
+                        <i class="fas fa-user me-1"></i>{{ current_user.first_name }}
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="modern-btn modern-btn-secondary modern-btn-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="modern-nav-link">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </a>
+                    <a href="{{ url_for('register') }}" class="modern-btn modern-btn-primary modern-btn-sm">
+                        <i class="fas fa-user-plus me-1"></i>Register
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-{{ 'exclamation-triangle' if category == 'danger' else 'check-circle' if category == 'success' else 'info-circle' }} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        <div class="container-fluid px-3 px-md-4 py-4">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="modern-container">
+            <div class="modern-grid modern-grid-4">
+                <div>
+                    <div class="modern-footer-brand">
+                        <i class="fas fa-dna me-2"></i>GeneFit
+                    </div>
+                    <p class="modern-footer-text">Unlock your genetic potential with personalized fitness and nutrition plans tailored to your unique DNA profile.</p>
+                    <div style="display: flex; gap: var(--space-4); margin-top: var(--space-6);">
+                        <a href="#" class="modern-footer-link" style="font-size: var(--text-xl);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="modern-footer-link" style="font-size: var(--text-xl);"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="modern-footer-link" style="font-size: var(--text-xl);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="modern-footer-link" style="font-size: var(--text-xl);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 style="color: white; margin-bottom: var(--space-4);">Features</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: var(--space-2);"><a href="{{ url_for('genetic_test') }}" class="modern-footer-link">Genetic Analysis</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="{{ url_for('meal_plan') }}" class="modern-footer-link">Meal Planning</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="{{ url_for('fitness_plan') }}" class="modern-footer-link">Fitness Plans</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="{{ url_for('dashboard') }}" class="modern-footer-link">Progress Tracking</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 style="color: white; margin-bottom: var(--space-4);">Support</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="modern-footer-link">Help Center</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="modern-footer-link">Contact Us</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="modern-footer-link">Privacy Policy</a></li>
+                        <li style="margin-bottom: var(--space-2);"><a href="#" class="modern-footer-link">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 style="color: white; margin-bottom: var(--space-4);">Important Disclaimer</h5>
+                    <p style="font-size: var(--text-sm); color: var(--gray-400); line-height: 1.6;">
+                        <i class="fas fa-exclamation-triangle" style="color: var(--warning); margin-right: var(--space-2);"></i>
+                        This application is for educational and informational purposes only. The genetic analysis provided is simplified and should not be used for medical decisions. Always consult with qualified healthcare professionals for personalized medical advice.
+                    </p>
+                </div>
+            </div>
+            <div class="modern-footer-bottom">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4);">
+                    <p>&copy; 2024 GeneFit. All rights reserved.</p>
+                    <p>Made with <i class="fas fa-heart" style="color: var(--error);"></i> for personalized health</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- Beautiful JavaScript -->
+    <script src="{{ url_for('static', filename='js/beautiful.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+    
+    <!-- Text Visibility Fix Script -->
+    <script>
+        // Enhanced text visibility fix
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('GeneFit - Enhanced text visibility system activated!');
+            
+            // Function to check if element has dark background
+            function hasDarkBackground(element) {
+                const darkClasses = [
+                    'bg-primary', 'bg-success', 'bg-info', 'bg-danger', 'bg-dark', 'bg-secondary',
+                    'bg-gradient-primary', 'bg-gradient-success', 'bg-gradient-info', 
+                    'bg-gradient-danger', 'bg-gradient-dark', 'bg-gradient-secondary',
+                    'text-white', 'hero-section', 'cta-section'
+                ];
+                
+                // Check element itself
+                if (darkClasses.some(cls => element.classList.contains(cls))) {
+                    return true;
+                }
+                
+                // Check parent elements
+                let parent = element.parentElement;
+                while (parent && parent !== document.body) {
+                    if (darkClasses.some(cls => parent.classList.contains(cls))) {
+                        return true;
+                    }
+                    parent = parent.parentElement;
+                }
+                
+                return false;
+            }
+            
+            // Apply text visibility fixes
+            function applyTextFixes() {
+                // Fix all text elements
+                const textElements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, div, li, small, strong, em, .lead');
+                
+                textElements.forEach(element => {
+                    // Skip if element is empty or only contains other elements
+                    if (!element.textContent.trim() || element.children.length > 0) {
+                        return;
+                    }
+                    
+                    const isDark = hasDarkBackground(element);
+                    
+                    if (isDark) {
+                        // White text for dark backgrounds
+                        element.style.setProperty('color', '#ffffff', 'important');
+                        if (element.classList.contains('text-muted')) {
+                            element.style.setProperty('color', 'rgba(255, 255, 255, 0.8)', 'important');
+                        }
+                    } else {
+                        // Dark text for light backgrounds
+                        element.style.setProperty('color', '#212529', 'important');
+                        if (element.classList.contains('text-muted')) {
+                            element.style.setProperty('color', '#6c757d', 'important');
+                        }
+                    }
+                    
+                    // Ensure visibility
+                    element.style.setProperty('opacity', '1', 'important');
+                    element.style.setProperty('-webkit-text-fill-color', 'inherit', 'important');
+                });
+                
+                console.log('Text visibility fixes applied to', textElements.length, 'elements');
+            }
+            
+            // Apply fixes immediately
+            applyTextFixes();
+            
+            // Apply fixes after a short delay to catch dynamically loaded content
+            setTimeout(applyTextFixes, 500);
+            
+            // Observer for dynamically added content
+            const observer = new MutationObserver(function(mutations) {
+                let shouldApplyFixes = false;
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+                        shouldApplyFixes = true;
+                    }
+                });
+                
+                if (shouldApplyFixes) {
+                    setTimeout(applyTextFixes, 100);
+                }
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        });
+    </script>
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 text-muted">Processing your request...</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,373 @@
+/* ========================================
+   COMPREHENSIVE TEXT VISIBILITY FIX
+   Ensures all text is visible and readable
+   ======================================== */
+
+/* Global text visibility reset */
+* {
+    color: inherit !important;
+    -webkit-text-fill-color: initial !important;
+    text-shadow: none !important;
+    visibility: visible !important;
+}
+
+/* Base text colors */
+body {
+    color: #1f2937 !important;
+    background-color: #f9fafb !important;
+}
+
+/* Headings - Dark text for light backgrounds */
+h1, h2, h3, h4, h5, h6 {
+    color: #1f2937 !important;
+    font-weight: 600 !important;
+}
+
+/* Paragraph and general text */
+p, span, div, li, td, th, label, small {
+    color: #374151 !important;
+}
+
+/* ========================================
+   MODERN DESIGN SPECIFIC FIXES
+   ======================================== */
+
+/* Hero section - White text on dark background */
+.modern-hero {
+    color: #ffffff !important;
+}
+
+.modern-hero h1, .modern-hero h2, .modern-hero h3, .modern-hero h4, .modern-hero h5, .modern-hero h6 {
+    color: #ffffff !important;
+}
+
+.modern-hero p, .modern-hero span, .modern-hero div, .modern-hero li {
+    color: #ffffff !important;
+    opacity: 0.9 !important;
+}
+
+/* Hero title with gradient - ensure visibility */
+.modern-hero-title {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.modern-hero-subtitle {
+    color: #ffffff !important;
+    opacity: 0.9 !important;
+}
+
+/* Cards - Dark text on light background */
+.modern-card {
+    color: #1f2937 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.modern-card h1, .modern-card h2, .modern-card h3, .modern-card h4, .modern-card h5, .modern-card h6 {
+    color: #1f2937 !important;
+}
+
+.modern-card p, .modern-card span, .modern-card div, .modern-card li {
+    color: #4b5563 !important;
+}
+
+.modern-card-title {
+    color: #1f2937 !important;
+}
+
+.modern-card-text {
+    color: #4b5563 !important;
+}
+
+/* Stats section - White text on dark background */
+.modern-stats {
+    color: #ffffff !important;
+    background: #1f2937 !important;
+}
+
+.modern-stats h1, .modern-stats h2, .modern-stats h3, .modern-stats h4, .modern-stats h5, .modern-stats h6 {
+    color: #ffffff !important;
+}
+
+.modern-stats p, .modern-stats span, .modern-stats div, .modern-stats li {
+    color: #d1d5db !important;
+}
+
+.modern-stat-number {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.modern-stat-label {
+    color: #d1d5db !important;
+}
+
+/* Navigation - Dark text on light background */
+.modern-navbar {
+    color: #1f2937 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.modern-navbar-brand {
+    color: #6366f1 !important;
+}
+
+.modern-nav-link {
+    color: #4b5563 !important;
+}
+
+.modern-nav-link:hover, .modern-nav-link.active {
+    color: #6366f1 !important;
+}
+
+/* Footer - Light text on dark background */
+.modern-footer {
+    color: #d1d5db !important;
+    background: #1f2937 !important;
+}
+
+.modern-footer h1, .modern-footer h2, .modern-footer h3, .modern-footer h4, .modern-footer h5, .modern-footer h6 {
+    color: #ffffff !important;
+}
+
+.modern-footer p, .modern-footer span, .modern-footer div, .modern-footer li {
+    color: #9ca3af !important;
+}
+
+.modern-footer-brand {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.modern-footer-link {
+    color: #9ca3af !important;
+}
+
+.modern-footer-link:hover {
+    color: #6366f1 !important;
+}
+
+/* ========================================
+   FORM ELEMENTS
+   ======================================== */
+
+.modern-form {
+    color: #1f2937 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.modern-label {
+    color: #374151 !important;
+}
+
+.modern-input {
+    color: #1f2937 !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.modern-input::placeholder {
+    color: #9ca3af !important;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.modern-btn-primary {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+}
+
+.modern-btn-secondary {
+    color: #6366f1 !important;
+    background: #ffffff !important;
+    border: 2px solid #e0e7ff !important;
+}
+
+.modern-btn-accent {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+}
+
+/* ========================================
+   SECTIONS WITH SPECIFIC BACKGROUNDS
+   ======================================== */
+
+/* Light background sections */
+.modern-section {
+    color: #1f2937 !important;
+}
+
+.modern-section h1, .modern-section h2, .modern-section h3, .modern-section h4, .modern-section h5, .modern-section h6 {
+    color: #1f2937 !important;
+}
+
+.modern-section p, .modern-section span, .modern-section div, .modern-section li {
+    color: #4b5563 !important;
+}
+
+/* Sections with gradient backgrounds */
+[style*="background: var(--gradient-hero)"],
+[style*="background: linear-gradient"] {
+    color: #ffffff !important;
+}
+
+[style*="background: var(--gradient-hero)"] h1,
+[style*="background: var(--gradient-hero)"] h2,
+[style*="background: var(--gradient-hero)"] h3,
+[style*="background: var(--gradient-hero)"] h4,
+[style*="background: var(--gradient-hero)"] h5,
+[style*="background: var(--gradient-hero)"] h6,
+[style*="background: linear-gradient"] h1,
+[style*="background: linear-gradient"] h2,
+[style*="background: linear-gradient"] h3,
+[style*="background: linear-gradient"] h4,
+[style*="background: linear-gradient"] h5,
+[style*="background: linear-gradient"] h6 {
+    color: #ffffff !important;
+}
+
+[style*="background: var(--gradient-hero)"] p,
+[style*="background: var(--gradient-hero)"] span,
+[style*="background: var(--gradient-hero)"] div,
+[style*="background: linear-gradient"] p,
+[style*="background: linear-gradient"] span,
+[style*="background: linear-gradient"] div {
+    color: #ffffff !important;
+    opacity: 0.9 !important;
+}
+
+/* ========================================
+   GRADIENT TEXT FIXES
+   ======================================== */
+
+/* Only apply gradient to specific classes */
+.text-gradient-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+.text-gradient-accent {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* ========================================
+   LEGACY SUPPORT
+   ======================================== */
+
+/* Bootstrap cards */
+.card {
+    color: #1f2937 !important;
+    background: #ffffff !important;
+}
+
+.card-body, .card-header, .card-footer {
+    color: #1f2937 !important;
+}
+
+.card-title {
+    color: #1f2937 !important;
+}
+
+.card-text {
+    color: #4b5563 !important;
+}
+
+/* Bootstrap forms */
+.form-control, .form-select, .form-label {
+    color: #1f2937 !important;
+}
+
+.form-control::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Bootstrap navigation */
+.navbar {
+    color: #1f2937 !important;
+}
+
+.navbar-brand {
+    color: #6366f1 !important;
+}
+
+.nav-link {
+    color: #4b5563 !important;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #6366f1 !important;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.text-visible {
+    color: #1f2937 !important;
+}
+
+.text-visible-white {
+    color: #ffffff !important;
+}
+
+.text-visible-muted {
+    color: #6b7280 !important;
+}
+
+/* ========================================
+   ACCESSIBILITY & OVERRIDES
+   ======================================== */
+
+/* Ensure no text is invisible */
+* {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Exception for intentionally hidden elements */
+.sr-only, [hidden], .d-none, .visually-hidden {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    * {
+        color: #000000 !important;
+        background-color: #ffffff !important;
+    }
+    
+    .modern-hero, .modern-stats, .modern-footer {
+        color: #ffffff !important;
+        background-color: #000000 !important;
+    }
+}
+
+/* Force visibility for any remaining issues */
+body * {
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+}
+
+/* Ensure proper contrast ratios */
+.lead {
+    color: #4b5563 !important;
+}
+
+/* Fix for any transparent text */
+[style*="color: transparent"] {
+    color: #1f2937 !important;
+}
+
+/* Fix for any white text on white background */
+[style*="color: white"][style*="background: white"],
+[style*="color: #ffffff"][style*="background: #ffffff"],
+[style*="color: #fff"][style*="background: #fff"] {
+    color: #1f2937 !important;
+}

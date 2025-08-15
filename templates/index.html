@@ -1,0 +1,483 @@
+{% extends "base.html" %}
+
+{% block title %}GeneFit - Unlock Your Genetic Potential{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modern-elegant.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Modern Hero Section -->
+<section class="modern-hero">
+    <div class="modern-container">
+        <div class="modern-hero-content">
+            <div class="animate-fade-up">
+                <h1 class="modern-hero-title">
+                    Unlock Your <span class="text-gradient-accent">Genetic</span> Potential
+                </h1>
+                <p class="modern-hero-subtitle">
+                    Transform your health with personalized insights based on your unique DNA. 
+                    Get science-backed nutrition, fitness, and wellness recommendations tailored just for you.
+                </p>
+                <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; margin-top: var(--space-8);">
+                    {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('register') }}" class="modern-btn modern-btn-primary modern-btn-lg">
+                        <i class="fas fa-rocket me-2"></i>Start Your Journey
+                    </a>
+                    <a href="#features" class="modern-btn modern-btn-secondary modern-btn-lg">
+                        <i class="fas fa-play me-2"></i>Learn More
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('genetic_test') }}" class="modern-btn modern-btn-primary modern-btn-lg">
+                        <i class="fas fa-microscope me-2"></i>Complete Your Profile
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="modern-btn modern-btn-secondary modern-btn-lg">
+                        <i class="fas fa-chart-line me-2"></i>View Dashboard
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating DNA Animation -->
+    <div style="position: absolute; top: 20%; right: 10%; opacity: 0.1;">
+        <i class="fas fa-dna animate-float" style="font-size: 12rem; color: white;"></i>
+    </div>
+    <div style="position: absolute; bottom: 20%; left: 10%; opacity: 0.1;">
+        <i class="fas fa-atom animate-pulse" style="font-size: 8rem; color: white;"></i>
+    </div>
+</section>
+
+<!-- Modern Features Section -->
+<section class="modern-section" id="features">
+    <div class="modern-container">
+        <div style="text-align: center; margin-bottom: var(--space-16);">
+            <h2 style="font-size: var(--text-4xl); font-weight: 800; color: var(--gray-900); margin-bottom: var(--space-4);">
+                Why Choose <span class="text-gradient-primary">GeneFit</span>?
+            </h2>
+            <p class="lead" style="max-width: 600px; margin: 0 auto;">
+                Our cutting-edge genetic analysis provides personalized insights that transform how you approach health and fitness.
+            </p>
+        </div>
+        
+        <div class="modern-grid modern-grid-auto">
+            <div class="modern-card animate-fade-up">
+                <div class="modern-card-header">
+                    <div class="modern-card-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3 class="modern-card-title">Advanced Genetic Analysis</h3>
+                </div>
+                <p class="modern-card-text">
+                    Comprehensive analysis of key genetic markers that influence your metabolism, nutrient absorption, and fitness response. Get insights into your unique genetic blueprint.
+                </p>
+                <div style="margin-top: var(--space-6); text-align: center;">
+                    <span style="
+                        background: var(--gradient-primary);
+                        color: white;
+                        padding: var(--space-2) var(--space-4);
+                        border-radius: var(--radius-full);
+                        font-size: var(--text-sm);
+                        font-weight: 600;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: var(--space-2);
+                    ">
+                        <i class="fas fa-microscope"></i>5 Key Traits
+                    </span>
+                </div>
+            </div>
+            
+            <div class="modern-card animate-fade-up" style="animation-delay: 0.2s;">
+                <div class="modern-card-header">
+                    <div class="modern-card-icon" style="background: var(--gradient-accent);">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="modern-card-title">Personalized Nutrition</h3>
+                </div>
+                <p class="modern-card-text">
+                    Receive customized meal plans and nutritional recommendations based on your genetic predispositions. Optimize your diet for better health outcomes.
+                </p>
+                <div style="margin-top: var(--space-6); text-align: center;">
+                    <span style="
+                        background: var(--gradient-accent);
+                        color: white;
+                        padding: var(--space-2) var(--space-4);
+                        border-radius: var(--radius-full);
+                        font-size: var(--text-sm);
+                        font-weight: 600;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: var(--space-2);
+                    ">
+                        <i class="fas fa-leaf"></i>100+ Recipes
+                    </span>
+                </div>
+            </div>
+            
+            <div class="modern-card animate-fade-up" style="animation-delay: 0.4s;">
+                <div class="modern-card-header">
+                    <div class="modern-card-icon" style="background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="modern-card-title">Optimized Fitness Plans</h3>
+                </div>
+                <p class="modern-card-text">
+                    Get workout routines tailored to your genetic profile for maximum results. Train smarter, not harder, with science-backed exercise recommendations.
+                </p>
+                <div style="margin-top: var(--space-6); text-align: center;">
+                    <span style="
+                        background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+                        color: white;
+                        padding: var(--space-2) var(--space-4);
+                        border-radius: var(--radius-full);
+                        font-size: var(--text-sm);
+                        font-weight: 600;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: var(--space-2);
+                    ">
+                        <i class="fas fa-fire"></i>50+ Workouts
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modern Stats Section -->
+<section class="modern-stats">
+    <div class="modern-container">
+        <div class="modern-grid modern-grid-4">
+            <div class="modern-stat-item animate-fade-up">
+                <div class="modern-stat-number" data-count="5">0</div>
+                <div class="modern-stat-label">Genetic Traits Analyzed</div>
+            </div>
+            <div class="modern-stat-item animate-fade-up" style="animation-delay: 0.1s;">
+                <div class="modern-stat-number" data-count="100">0</div>
+                <div class="modern-stat-label">Personalized Recipes</div>
+            </div>
+            <div class="modern-stat-item animate-fade-up" style="animation-delay: 0.2s;">
+                <div class="modern-stat-number" data-count="50">0</div>
+                <div class="modern-stat-label">Fitness Programs</div>
+            </div>
+            <div class="modern-stat-item animate-fade-up" style="animation-delay: 0.3s;">
+                <div class="modern-stat-number">24/7</div>
+                <div class="modern-stat-label">Expert Support</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="modern-section" style="background: linear-gradient(135deg, var(--primary-50) 0%, var(--gray-50) 100%);">
+    <div class="modern-container">
+        <div style="text-align: center; margin-bottom: var(--space-16);">
+            <h2 style="font-size: var(--text-4xl); font-weight: 800; color: var(--gray-900); margin-bottom: var(--space-4);">
+                How It <span class="text-gradient-accent">Works</span>
+            </h2>
+            <p class="lead" style="max-width: 600px; margin: 0 auto;">
+                Get started with GeneFit in three simple steps and begin your personalized health journey today.
+            </p>
+        </div>
+        
+        <div class="modern-grid modern-grid-3">
+            <div class="modern-card animate-fade-up">
+                <div class="modern-card-header">
+                    <div class="modern-card-icon" style="background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);">
+                        <span style="font-size: 2rem; font-weight: 900;">1</span>
+                    </div>
+                    <h3 class="modern-card-title">Complete Your Profile</h3>
+                </div>
+                <p class="modern-card-text">
+                    Answer our comprehensive questionnaire about your health, lifestyle, and fitness goals. This helps us understand your unique needs and preferences.
+                </p>
+            </div>
+            
+            <div class="modern-card animate-fade-up" style="animation-delay: 0.2s;">
+                <div class="modern-card-header">
+                    <div class="modern-card-icon" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%);">
+                        <span style="font-size: 2rem; font-weight: 900;">2</span>
+                    </div>
+                    <h3 class="modern-card-title">Get Your Analysis</h3>
+                </div>
+                <p class="modern-card-text">
+                    Our advanced algorithms analyze your genetic predispositions and create a detailed report of your unique traits and personalized recommendations.
+                </p>
+            </div>
+            
+            <div class="modern-card animate-fade-up" style="animation-delay: 0.4s;">
+                <div class="modern-card-header">
+                    <div class="modern-card-icon" style="background: var(--gradient-primary);">
+                        <span style="font-size: 2rem; font-weight: 900;">3</span>
+                    </div>
+                    <h3 class="modern-card-title">Follow Your Plan</h3>
+                </div>
+                <p class="modern-card-text">
+                    Receive personalized meal plans, workout routines, and lifestyle recommendations tailored specifically to your genetic profile and goals.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modern Testimonials Section -->
+<section class="modern-section">
+    <div class="modern-container">
+        <div style="text-align: center; margin-bottom: var(--space-16);">
+            <h2 style="font-size: var(--text-4xl); font-weight: 800; color: var(--gray-900); margin-bottom: var(--space-4);">
+                What Our <span class="text-gradient-primary">Users</span> Say
+            </h2>
+            <p class="lead" style="max-width: 600px; margin: 0 auto;">
+                Discover how GeneFit has transformed the health journeys of thousands of users worldwide.
+            </p>
+        </div>
+        
+        <div class="modern-grid modern-grid-3">
+            <div class="modern-card animate-fade-up">
+                <div style="margin-bottom: var(--space-4);">
+                    <div style="display: flex; gap: var(--space-1); margin-bottom: var(--space-3);">
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                    </div>
+                    <p style="font-style: italic; color: var(--gray-600); line-height: 1.6;">
+                        "GeneFit completely changed how I approach nutrition. The personalized meal plans based on my genetics helped me lose 20 pounds and feel more energetic than ever!"
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                    <div style="
+                        width: 50px;
+                        height: 50px;
+                        background: var(--gradient-primary);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: 700;
+                    ">
+                        SM
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--gray-900);">Sarah Mitchell</div>
+                        <div style="font-size: var(--text-sm); color: var(--gray-500);">Fitness Enthusiast</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modern-card animate-fade-up" style="animation-delay: 0.2s;">
+                <div style="margin-bottom: var(--space-4);">
+                    <div style="display: flex; gap: var(--space-1); margin-bottom: var(--space-3);">
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                    </div>
+                    <p style="font-style: italic; color: var(--gray-600); line-height: 1.6;">
+                        "The genetic insights were eye-opening! I discovered why certain exercises work better for me and adjusted my training accordingly. Amazing results!"
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                    <div style="
+                        width: 50px;
+                        height: 50px;
+                        background: var(--gradient-accent);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: 700;
+                    ">
+                        MJ
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--gray-900);">Michael Johnson</div>
+                        <div style="font-size: var(--text-sm); color: var(--gray-500);">Personal Trainer</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modern-card animate-fade-up" style="animation-delay: 0.4s;">
+                <div style="margin-bottom: var(--space-4);">
+                    <div style="display: flex; gap: var(--space-1); margin-bottom: var(--space-3);">
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                        <i class="fas fa-star" style="color: var(--warning);"></i>
+                    </div>
+                    <p style="font-style: italic; color: var(--gray-600); line-height: 1.6;">
+                        "Finally, a health app that's actually personalized! The recommendations are spot-on and the interface is beautiful. Highly recommend GeneFit!"
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                    <div style="
+                        width: 50px;
+                        height: 50px;
+                        background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: 700;
+                    ">
+                        EC
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--gray-900);">Emily Chen</div>
+                        <div style="font-size: var(--text-sm); color: var(--gray-500);">Nutritionist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="modern-section" style="background: var(--gradient-hero); color: white;">
+    <div class="modern-container" style="text-align: center;">
+        <div class="animate-fade-up">
+            <h2 style="font-size: var(--text-4xl); font-weight: 800; margin-bottom: var(--space-4);">
+                Ready to Transform Your <span style="background: linear-gradient(45deg, #fff, #e0e7ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Health</span>?
+            </h2>
+            <p style="font-size: var(--text-xl); opacity: 0.9; margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                Join thousands of users who have already discovered their genetic potential. 
+                Start your personalized health journey today with our science-backed approach.
+            </p>
+            <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('register') }}" class="modern-btn modern-btn-secondary modern-btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Create Free Account
+                </a>
+                <a href="{{ url_for('login') }}" class="modern-btn" style="background: rgba(255, 255, 255, 0.2); color: white; border: 2px solid rgba(255, 255, 255, 0.3);">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </a>
+                {% else %}
+                <a href="{{ url_for('genetic_test') }}" class="modern-btn modern-btn-secondary modern-btn-lg">
+                    <i class="fas fa-microscope me-2"></i>Complete Your Test
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="modern-btn" style="background: rgba(255, 255, 255, 0.2); color: white; border: 2px solid rgba(255, 255, 255, 0.3);">
+                    <i class="fas fa-chart-line me-2"></i>View Progress
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Modern homepage effects
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                entry.target.classList.add('animated');
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all animated elements
+    document.querySelectorAll('.animate-fade-up').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+        observer.observe(el);
+    });
+    
+    // Counter animation for stats
+    const counters = document.querySelectorAll('[data-count]');
+    
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            counter.textContent = Math.floor(current);
+            
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+                
+                // Add completion effect
+                counter.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    counter.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }, 16);
+    };
+
+    // Animate counters when they come into view
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    });
+
+    counters.forEach(counter => {
+        counterObserver.observe(counter);
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offsetTop = target.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Navbar scroll effect
+    const navbar = document.querySelector('.modern-navbar');
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
+    
+    // Add parallax effect to floating elements
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const floatingElements = document.querySelectorAll('.animate-float');
+        
+        floatingElements.forEach((element, index) => {
+            const rate = scrolled * (0.2 + index * 0.1);
+            element.style.transform = `translateY(${rate}px)`;
+        });
+    });
+});
+</script>
+{% endblock %}

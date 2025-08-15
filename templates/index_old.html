@@ -1,0 +1,482 @@
+{% extends "base.html" %}
+
+{% block title %}GeneFit - Personalized Health & Fitness{% endblock %}
+
+{% block content %}
+<!-- Modern Hero Section -->
+<section class="modern-hero">
+    <div class="modern-hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="animate-fade-left">
+                    <h1 class="modern-hero-title">
+                        Unlock Your <span class="modern-text-primary">Genetic</span> Potential
+                    </h1>
+                    <p class="modern-hero-subtitle">
+                        Discover personalized fitness and nutrition plans tailored to your unique DNA profile. 
+                        Transform your health with science-backed recommendations.
+                    </p>
+                    <div class="modern-hero-actions">
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('genetic_test') }}" class="modern-btn modern-btn-primary modern-btn-lg">
+                            <i class="fas fa-microscope me-2"></i>Take Genetic Test
+                        </a>
+                        <a href="{{ url_for('dashboard') }}" class="modern-btn modern-btn-outline modern-btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>View Dashboard
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('register') }}" class="modern-btn modern-btn-primary modern-btn-lg">
+                            <i class="fas fa-rocket me-2"></i>Start Your Journey
+                        </a>
+                        <a href="{{ url_for('login') }}" class="modern-btn modern-btn-outline modern-btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center animate-fade-right">
+                    <div class="modern-feature-icon animate-pulse" style="width: 200px; height: 200px; font-size: 4rem; margin: 0 auto;">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modern Features Section -->
+<section class="modern-features">
+    <div class="modern-container">
+        <div class="modern-text-center modern-mb-6">
+            <h2 class="modern-hero-title" style="font-size: 2.5rem;">Why Choose GeneFit?</h2>
+            <p class="modern-hero-subtitle">Science-backed personalization for optimal health outcomes</p>
+        </div>
+        
+        <div class="modern-features-grid">
+            <div class="modern-feature-card glass-card animate-fade-up">
+                <div class="modern-feature-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3 class="modern-feature-title">Genetic Analysis</h3>
+                <p class="modern-feature-description">
+                    Analyze 5 key genetic variants that influence your metabolism, nutrition absorption, 
+                    and exercise response for truly personalized recommendations.
+                </p>
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <span class="badge bg-primary text-white px-3 py-2">5 Key Traits</span>
+                    <span class="badge bg-success text-white px-3 py-2">Science-Based</span>
+                </div>
+            </div>
+            
+            <div class="modern-feature-card glass-card animate-fade-up" style="animation-delay: 0.2s;">
+                <div class="modern-feature-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3 class="modern-feature-title">Smart Nutrition</h3>
+                <p class="modern-feature-description">
+                    Get customized meal plans that work with your genetic predispositions. 
+                    No more guessing what foods work best for your body.
+                </p>
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <span class="badge bg-primary text-white px-3 py-2">Personalized</span>
+                    <span class="badge bg-info text-white px-3 py-2">Weekly Plans</span>
+                </div>
+            </div>
+            
+            <div class="modern-feature-card glass-card animate-fade-up" style="animation-delay: 0.4s;">
+                <div class="modern-feature-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3 class="modern-feature-title">Optimized Fitness</h3>
+                <p class="modern-feature-description">
+                    Receive workout routines tailored to your genetic makeup. 
+                    Train smarter, not harder, for maximum results and injury prevention.
+                </p>
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <span class="badge bg-warning text-white px-3 py-2">Custom Workouts</span>
+                    <span class="badge bg-danger text-white px-3 py-2">Progress Tracking</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<div class="bg-light py-5 mb-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold mb-3">How GeneFit Works</h2>
+                <p class="lead text-muted">Simple steps to unlock your genetic potential</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="step-number mb-3">1</div>
+                <h5 class="fw-bold mb-3">Create Account</h5>
+                <p class="text-muted">
+                    Sign up and provide basic information about your health goals and current fitness level.
+                </p>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="step-number mb-3">2</div>
+                <h5 class="fw-bold mb-3">Genetic Test</h5>
+                <p class="text-muted">
+                    Complete our genetic questionnaire or use our simulation tool to explore the features.
+                </p>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="step-number mb-3">3</div>
+                <h5 class="fw-bold mb-3">AI Analysis</h5>
+                <p class="text-muted">
+                    Our advanced algorithms analyze your genetic profile and create personalized recommendations.
+                </p>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="step-number mb-3">4</div>
+                <h5 class="fw-bold mb-3">Get Your Plan</h5>
+                <p class="text-muted">
+                    Receive your customized fitness routines, meal plans, and lifestyle recommendations.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Genetic Traits Section -->
+<div class="container mb-5">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-3">Genetic Traits We Analyze</h2>
+            <p class="lead text-muted">Understanding your genetic blueprint for better health decisions</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon me-3 flex-shrink-0">
+                            <i class="fas fa-glass-whiskey fa-2x text-primary"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Lactose Intolerance</h5>
+                            <p class="text-muted mb-0">
+                                Understand your ability to digest dairy products and get personalized dietary recommendations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon me-3 flex-shrink-0">
+                            <i class="fas fa-coffee fa-2x text-warning"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Caffeine Sensitivity</h5>
+                            <p class="text-muted mb-0">
+                                Learn how your body metabolizes caffeine and optimize your intake for better performance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon me-3 flex-shrink-0">
+                            <i class="fas fa-sun fa-2x text-info"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Vitamin D Deficiency</h5>
+                            <p class="text-muted mb-0">
+                                Discover your genetic predisposition to vitamin D deficiency and supplementation needs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="feature-icon me-3 flex-shrink-0">
+                            <i class="fas fa-bread-slice fa-2x text-success"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Carbohydrate Sensitivity</h5>
+                            <p class="text-muted mb-0">
+                                Understand how your body processes carbs and get optimal macronutrient ratios.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="bg-gradient-primary text-white py-5 mb-5 rounded-4">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-4">Ready to Transform Your Health?</h2>
+                <p class="lead mb-4">
+                    Join thousands of users who have already discovered their genetic potential. 
+                    Start your personalized health journey today.
+                </p>
+                {% if not current_user.is_authenticated %}
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg px-5 py-3 hover-lift">
+                        <i class="fas fa-rocket me-2"></i>Start Free Today
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-5 py-3 hover-lift">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+                {% else %}
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <a href="{{ url_for('genetic_test') }}" class="btn btn-warning btn-lg px-5 py-3 hover-lift">
+                        <i class="fas fa-microscope me-2"></i>Complete Your Profile
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg px-5 py-3 hover-lift">
+                        <i class="fas fa-chart-line me-2"></i>View Progress
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy & Security Section -->
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="alert alert-info border-0 shadow-sm rounded-4">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        <i class="fas fa-shield-alt fa-3x text-info"></i>
+                    </div>
+                    <div class="col-md-10">
+                        <h5 class="fw-bold mb-2">
+                            <i class="fas fa-lock me-2"></i>Your Privacy is Our Priority
+                        </h5>
+                        <p class="mb-0">
+                            Your genetic data is processed securely and never shared with third parties. 
+                            We use industry-standard encryption and follow strict privacy protocols to protect your information. 
+                            You maintain full control over your data at all times.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="bg-light py-5 rounded-4">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-value text-primary">5</div>
+                    <div class="stat-label">Genetic Traits</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-value text-success">100+</div>
+                    <div class="stat-label">Meal Options</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-value text-warning">50+</div>
+                    <div class="stat-label">Exercise Types</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-value text-info">24/7</div>
+                    <div class="stat-label">Access</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modern CTA Section -->
+<section class="modern-section modern-bg-light">
+    <div class="modern-container modern-text-center">
+        <h2 class="modern-hero-title" style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Transform Your Health?</h2>
+        <p class="modern-hero-subtitle" style="margin-bottom: 2.5rem;">
+            Join thousands of users who have already discovered their genetic potential. 
+            Start your personalized health journey today.
+        </p>
+        <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center">
+            {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register') }}" class="modern-btn modern-btn-primary modern-btn-lg">
+                <i class="fas fa-rocket me-2"></i>Start Free Today
+            </a>
+            <a href="#features" class="modern-btn modern-btn-outline modern-btn-lg">
+                <i class="fas fa-info-circle me-2"></i>Learn More
+            </a>
+            {% else %}
+            <a href="{{ url_for('genetic_test') }}" class="modern-btn modern-btn-primary modern-btn-lg">
+                <i class="fas fa-microscope me-2"></i>Complete Your Profile
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="modern-btn modern-btn-outline modern-btn-lg">
+                <i class="fas fa-chart-line me-2"></i>View Progress
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Modern Stats Section -->
+<section class="modern-section">
+    <div class="modern-container">
+        <div class="row g-4 text-center">
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card animate-fade-up">
+                    <div class="modern-card-body modern-text-center">
+                        <div class="display-4 fw-bold modern-text-primary mb-2" data-count="5">0</div>
+                        <p class="modern-text-secondary">Genetic Traits</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="modern-card-body modern-text-center">
+                        <div class="display-4 fw-bold text-success mb-2" data-count="100">0</div>
+                        <p class="modern-text-secondary">Meal Options</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card animate-fade-up" style="animation-delay: 0.2s;">
+                    <div class="modern-card-body modern-text-center">
+                        <div class="display-4 fw-bold text-warning mb-2" data-count="50">0</div>
+                        <p class="modern-text-secondary">Exercise Types</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card animate-fade-up" style="animation-delay: 0.3s;">
+                    <div class="modern-card-body modern-text-center">
+                        <div class="display-4 fw-bold text-info mb-2">24/7</div>
+                        <p class="modern-text-secondary">Access</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Modern homepage effects
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    // Observe animated elements
+    document.querySelectorAll('.animate-fade-up, .animate-fade-left, .animate-fade-right').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+    
+    // Counter animation for stats
+    const counters = document.querySelectorAll('[data-count]');
+    
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        const increment = target / 50;
+        let current = 0;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            counter.textContent = Math.floor(current);
+            
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            }
+        }, 30);
+    };
+
+    // Animate counters when they come into view
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    });
+
+    counters.forEach(counter => {
+        counterObserver.observe(counter);
+    });
+    
+    // Modern navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - GeneFit{% endblock %}
+
+{% block content %}
+<!-- Uses global text visibility fix from base.html -->
+<div class="row">
+    <div class="col-lg-4 mb-4">
+        <!-- Profile Card -->
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body text-center p-4">
+                <div class="profile-avatar mb-3">
+                    <div class="avatar-large">
+                        {{ current_user.first_name[0] }}{{ current_user.last_name[0] }}
+                    </div>
+                </div>
+                <h4 class="fw-bold mb-1">{{ current_user.first_name }} {{ current_user.last_name }}</h4>
+                <p class="text-muted mb-3">@{{ current_user.username }}</p>
+                
+                <!-- Health Stats -->
+                <div class="row g-3 mb-4">
+                    {% if current_user.get_bmi() %}
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="stat-value">{{ current_user.get_bmi() }}</div>
+                            <div class="stat-label">BMI</div>
+                            <small class="badge bg-{{ 'success' if current_user.get_bmi_category() == 'Normal' else 'warning' if current_user.get_bmi_category() in ['Underweight', 'Overweight'] else 'danger' }}">
+                                {{ current_user.get_bmi_category() }}
+                            </small>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="stat-value">{{ current_user.genetic_profiles|length }}</div>
+                            <div class="stat-label">Genetic Traits</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('genetic_test') }}" class="btn btn-primary rounded-3">
+                        <i class="fas fa-microscope me-2"></i>Update Genetic Profile
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary rounded-3">
+                        <i class="fas fa-chart-line me-2"></i>View Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Info -->
+        <div class="card shadow-sm border-0 rounded-4 mt-4">
+            <div class="card-body p-4">
+                <h6 class="fw-semibold mb-3">
+                    <i class="fas fa-info-circle me-2 text-primary"></i>Account Information
+                </h6>
+                <div class="info-item">
+                    <small class="text-muted">Member since</small>
+                    <div>{{ current_user.created_at.strftime('%B %d, %Y') }}</div>
+                </div>
+                <div class="info-item">
+                    <small class="text-muted">Email</small>
+                    <div>{{ current_user.email }}</div>
+                </div>
+                <div class="info-item">
+                    <small class="text-muted">Activity Level</small>
+                    <div class="text-capitalize">{{ current_user.activity_level or 'Not set' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <!-- Edit Profile Form -->
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-transparent border-0 p-4">
+                <h5 class="fw-bold mb-0">
+                    <i class="fas fa-user-edit me-2 text-primary"></i>Edit Profile
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" class="needs-validation" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Personal Information -->
+                    <div class="section-header mb-4">
+                        <h6 class="fw-semibold text-primary">
+                            <i class="fas fa-user me-2"></i>Personal Information
+                        </h6>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="{{ form.first_name.id }}" class="form-label fw-semibold">First Name</label>
+                            {{ form.first_name(class="form-control form-control-lg rounded-3") }}
+                            {% if form.first_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.first_name.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.last_name.id }}" class="form-label fw-semibold">Last Name</label>
+                            {{ form.last_name(class="form-control form-control-lg rounded-3") }}
+                            {% if form.last_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.last_name.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.email.id }}" class="form-label fw-semibold">Email Address</label>
+                        {{ form.email(class="form-control form-control-lg rounded-3") }}
+                        {% if form.email.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.email.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Physical Information -->
+                    <div class="section-header mb-4 mt-5">
+                        <h6 class="fw-semibold text-success">
+                            <i class="fas fa-heartbeat me-2"></i>Physical Information
+                        </h6>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <label for="{{ form.age.id }}" class="form-label fw-semibold">Age</label>
+                            {{ form.age(class="form-control form-control-lg rounded-3") }}
+                            {% if form.age.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.age.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="{{ form.gender.id }}" class="form-label fw-semibold">Gender</label>
+                            {{ form.gender(class="form-select form-select-lg rounded-3") }}
+                            {% if form.gender.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.gender.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="{{ form.height.id }}" class="form-label fw-semibold">Height (cm)</label>
+                            {{ form.height(class="form-control form-control-lg rounded-3", id="heightInput") }}
+                            {% if form.height.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.height.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="{{ form.weight.id }}" class="form-label fw-semibold">Weight (kg)</label>
+                            {{ form.weight(class="form-control form-control-lg rounded-3", id="weightInput") }}
+                            {% if form.weight.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.weight.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- BMI Display -->
+                    <div class="alert alert-info rounded-3 mb-4" id="bmiDisplay" style="display: none;">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-calculator me-3 fa-2x"></i>
+                            <div>
+                                <strong>Your BMI: <span id="bmiValue"></span></strong>
+                                <div class="text-muted">Category: <span id="bmiCategory"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.activity_level.id }}" class="form-label fw-semibold">Activity Level</label>
+                        {{ form.activity_level(class="form-select form-select-lg rounded-3") }}
+                        {% if form.activity_level.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.activity_level.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>
+                            This helps us customize your fitness and nutrition recommendations.
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-3 mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-3">
+                            <i class="fas fa-save me-2"></i>Save Changes
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg rounded-3">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="card shadow-sm border-danger rounded-4 mt-4">
+            <div class="card-header bg-danger bg-opacity-10 border-0 p-4">
+                <h6 class="fw-bold mb-0 text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Danger Zone
+                </h6>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-semibold">Delete Account</h6>
+                        <p class="text-muted mb-0">Permanently delete your account and all associated data.</p>
+                    </div>
+                    <button class="btn btn-outline-danger rounded-3" onclick="confirmDeleteAccount()">
+                        <i class="fas fa-trash me-2"></i>Delete Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Delete Account
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete your account? This action cannot be undone.</p>
+                <p class="text-muted">All your data including genetic profiles, meal plans, and fitness logs will be permanently deleted.</p>
+                <div class="form-group">
+                    <label class="form-label">Type "DELETE" to confirm:</label>
+                    <input type="text" class="form-control" id="deleteConfirmation" placeholder="DELETE">
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn" disabled>Delete Account</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // BMI Calculator
+    const heightInput = document.getElementById('heightInput');
+    const weightInput = document.getElementById('weightInput');
+    const bmiDisplay = document.getElementById('bmiDisplay');
+    const bmiValue = document.getElementById('bmiValue');
+    const bmiCategory = document.getElementById('bmiCategory');
+
+    function calculateAndDisplayBMI() {
+        const height = parseFloat(heightInput.value);
+        const weight = parseFloat(weightInput.value);
+
+        if (height && weight && height > 0 && weight > 0) {
+            const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+            let category = '';
+            let categoryClass = '';
+
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                categoryClass = 'text-info';
+            } else if (bmi < 25) {
+                category = 'Normal weight';
+                categoryClass = 'text-success';
+            } else if (bmi < 30) {
+                category = 'Overweight';
+                categoryClass = 'text-warning';
+            } else {
+                category = 'Obese';
+                categoryClass = 'text-danger';
+            }
+
+            bmiValue.textContent = bmi;
+            bmiCategory.textContent = category;
+            bmiCategory.className = categoryClass;
+            bmiDisplay.style.display = 'block';
+        } else {
+            bmiDisplay.style.display = 'none';
+        }
+    }
+
+    if (heightInput && weightInput) {
+        heightInput.addEventListener('input', calculateAndDisplayBMI);
+        weightInput.addEventListener('input', calculateAndDisplayBMI);
+        
+        // Calculate on page load if values exist
+        calculateAndDisplayBMI();
+    }
+
+    // Form validation
+    const form = document.querySelector('.needs-validation');
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    });
+
+    // Delete account confirmation
+    const deleteConfirmationInput = document.getElementById('deleteConfirmation');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+    if (deleteConfirmationInput && confirmDeleteBtn) {
+        deleteConfirmationInput.addEventListener('input', function() {
+            confirmDeleteBtn.disabled = this.value !== 'DELETE';
+        });
+
+        confirmDeleteBtn.addEventListener('click', function() {
+            // Here you would implement the actual delete functionality
+            alert('Account deletion functionality would be implemented here.');
+        });
+    }
+});
+
+function confirmDeleteAccount() {
+    const modal = new bootstrap.Modal(document.getElementById('deleteAccountModal'));
+    modal.show();
+}
+</script>
+{% endblock %}

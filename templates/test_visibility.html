@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Text Visibility Test - GeneFit{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1>Text Visibility Test Page</h1>
+            <p>This page tests if all text elements are visible with proper contrast.</p>
+            
+            <!-- Regular Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Regular Card Header - Should be visible</h5>
+                    <p>Header paragraph text</p>
+                </div>
+                <div class="card-body">
+                    <h6>Card Title - Should be visible</h6>
+                    <p>This is regular paragraph text in a card body - SHOULD BE VISIBLE.</p>
+                    <small class="text-muted">This is muted text - should be lighter but visible.</small>
+                    <div>This is text in a div element - SHOULD BE VISIBLE.</div>
+                    <span>This is text in a span element - SHOULD BE VISIBLE.</span>
+                    <ul>
+                        <li>List item 1 - should be visible</li>
+                        <li>List item 2 - should be visible</li>
+                    </ul>
+                    <strong>Bold text - should be visible</strong><br>
+                    <em>Italic text - should be visible</em><br>
+                    <code>Code text - should be visible</code>
+                </div>
+                <div class="card-footer">
+                    <small>Footer text - should be visible</small>
+                </div>
+            </div>
+            
+            <!-- Colored Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body text-center">
+                            <h6>Primary Card</h6>
+                            <p>White text on primary background</p>
+                            <small>Small text</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <h6>Success Card</h6>
+                            <p>White text on success background</p>
+                            <small>Small text</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-warning">
+                        <div class="card-body text-center">
+                            <h6>Warning Card</h6>
+                            <p>Dark text on warning background</p>
+                            <small>Small text</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body text-center">
+                            <h6>Danger Card</h6>
+                            <p>White text on danger background</p>
+                            <small>Small text</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form Elements -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Form Elements Test</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="testInput" class="form-label">Test Input Label</label>
+                            <input type="text" class="form-control" id="testInput" placeholder="Placeholder text">
+                        </div>
+                        <div class="mb-3">
+                            <label for="testSelect" class="form-label">Test Select Label</label>
+                            <select class="form-select" id="testSelect">
+                                <option>Option 1</option>
+                                <option>Option 2</option>
+                            </select>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="testCheck">
+                            <label class="form-check-label" for="testCheck">
+                                Checkbox label text
+                            </label>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- List Elements -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>List Elements Test</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">List item 1 with regular text</li>
+                        <li class="list-group-item">List item 2 with <span class="text-muted">muted text</span></li>
+                        <li class="list-group-item">List item 3 with <strong>bold text</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Alerts -->
+            <div class="alert alert-primary" role="alert">
+                <h6>Primary Alert</h6>
+                This is a primary alert with text content.
+            </div>
+            <div class="alert alert-success" role="alert">
+                <h6>Success Alert</h6>
+                This is a success alert with text content.
+            </div>
+            <div class="alert alert-warning" role="alert">
+                <h6>Warning Alert</h6>
+                This is a warning alert with text content.
+            </div>
+            <div class="alert alert-danger" role="alert">
+                <h6>Danger Alert</h6>
+                This is a danger alert with text content.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
